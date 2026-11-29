@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>博客 · Kiku</title>
+  <meta name="description" content="Kiku 的博客：开源制作、技术学习和玩机避坑记录。">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="博客 · Kiku">
+  <meta property="og:description" content="先把问题写清楚，再把答案留下来。">
+  <meta property="og:url" content="https://kikulmj.github.io/blog.html">
+  <meta property="og:image" content="https://kikulmj.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kikulmj.github.io/blog.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const theme = localStorage.getItem("kiku-theme");
+      const lang = localStorage.getItem("kiku-lang");
+      if (theme) document.documentElement.dataset.theme = theme;
+      if (lang) {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      }
+    } catch {}
+  </script>
+</head>
+<body data-title-zh="博客 · Kiku" data-title-en="Blog · Kiku">
+  <a class="skip-link" href="#main">
+    <span data-zh>跳到正文</span><span data-en>Skip to content</span>
+  </a>
+
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kiku 首页">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-copy">
+        <strong>Kiku</strong>
+        <span data-zh>夜航档案</span><span data-en>Night Flight Notes</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html"><span data-zh>关于</span><span data-en>About</span></a>
+      <a href="works.html"><span data-zh>开源作品</span><span data-en>Works</span></a>
+      <a class="is-active" href="blog.html"><span data-zh>博客</span><span data-en>Blog</span></a>
+    </nav>
+    <div class="site-tools">
+      <button class="tool-button language-button" type="button" aria-label="Switch to English">
+        <span data-zh>EN</span><span data-en>中</span>
+      </button>
+      <button class="tool-button theme-button" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro blog-intro">
+      <p class="page-kicker">Field notes / <span data-zh>现场记录</span><span data-en>Writing it down</span></p>
+      <h1>
+        <span data-zh>先把问题写清楚，<br>再把答案留下来。</span>
+        <span data-en>Make the problem clear.<br>Keep the answer.</span>
+      </h1>
+      <p class="page-lede">
+        <span data-zh>这里会写那些值得多解释一句的事：怎么做一个小工具、怎么把环境配好，以及为什么某个看起来正确的操作实际上会把人坑住。</span>
+        <span data-en>This is where I explain the things worth one more paragraph: how a small tool gets built, how an environment finally works, and why an operation that looked correct can send you in the wrong direction.</span>
+      </p>
+    </section>
+
+    <section class="section writing-section" aria-labelledby="writing-title">
+      <header class="section-heading">
+        <p class="section-index" aria-hidden="true">B</p>
+        <div>
+          <h2 id="writing-title"><span data-zh>会从这里开始</span><span data-en>What will appear here</span></h2>
+          <p class="section-caption">
+            <span data-zh>主题先立三个方向，第一篇还没发布。</span>
+            <span data-en>Three directions are set. The first piece is still being written.</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="topic-list">
+        <article class="topic-row">
+          <p class="topic-code">Systems</p>
+          <div>
+            <h3><span data-zh>玩机与避坑</span><span data-en>Using computers, without the traps</span></h3>
+            <p>
+              <span data-zh>Linux、桌面环境、命令行工具和工作流。重点不是“我装好了”，而是下次怎样少走弯路。</span>
+              <span data-en>Linux, desktop environments, command-line tools, and workflows. The point isn’t that it eventually worked; it’s how to avoid the detour next time.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="topic-row">
+          <p class="topic-code">Making</p>
+          <div>
+            <h3><span data-zh>开源制作现场</span><span data-en>Building in the open</span></h3>
+            <p>
+              <span data-zh>从一个小需求到一个能交给别人使用的工具，记录设计取舍、实现过程和发布后的修正。</span>
+              <span data-en>From a tiny need to a tool someone else can use: design tradeoffs, implementation, and the fixes that follow a release.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="topic-row">
+          <p class="topic-code">Learning</p>
+          <div>
+            <h3><span data-zh>数据与学习手记</span><span data-en>Data and learning notes</span></h3>
+            <p>
+              <span data-zh>数据分析、Python 和不那么直线的学习过程。适合写给几周后的自己，也适合刚好卡在同一步的人。</span>
+              <span data-en>Data analysis, Python, and learning that rarely happens in a straight line—written for my future self and anyone stuck at the same step.</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section empty-state" aria-labelledby="empty-title">
+      <div class="empty-signal" aria-hidden="true"><span></span></div>
+      <div class="empty-copy">
+        <p class="empty-label">Writing in progress</p>
+        <h2 id="empty-title"><span data-zh>第一篇正在路上</span><span data-en>The first post is on its way</span></h2>
+        <p>
+          <span data-zh>与其为了填充页面而写，不如等一个确实想分享的问题。你可以先看看已经公开的作品。</span>
+          <span data-en>I’d rather wait for a question genuinely worth sharing than write to fill the page. For now, the public projects are a good place to start.</span>
+        </p>
+        <a class="button button-primary" href="works.html">
+          <span data-zh>去看开源作品</span><span data-en>Browse the projects</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span>© <span data-year>2026</span> Kiku</span>
+      <span data-zh>保持好奇，偶尔重启。</span>
+      <span data-en>Stay curious. Reboot occasionally.</span>
+    </p>
+    <nav aria-label="社交链接">
+      <a href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
+    </nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

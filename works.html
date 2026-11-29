@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源作品 · Kiku</title>
+  <meta name="description" content="Kiku 的开源作品：终端工具、开发工作台与数据分析项目。">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="开源作品 · Kiku">
+  <meta property="og:description" content="把想到的小东西，真的做出来。">
+  <meta property="og:url" content="https://kikulmj.github.io/works.html">
+  <meta property="og:image" content="https://kikulmj.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kikulmj.github.io/works.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const theme = localStorage.getItem("kiku-theme");
+      const lang = localStorage.getItem("kiku-lang");
+      if (theme) document.documentElement.dataset.theme = theme;
+      if (lang) {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      }
+    } catch {}
+  </script>
+</head>
+<body data-title-zh="开源作品 · Kiku" data-title-en="Open Source Works · Kiku">
+  <a class="skip-link" href="#main">
+    <span data-zh>跳到正文</span><span data-en>Skip to content</span>
+  </a>
+
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kiku 首页">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-copy">
+        <strong>Kiku</strong>
+        <span data-zh>夜航档案</span><span data-en>Night Flight Notes</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html"><span data-zh>关于</span><span data-en>About</span></a>
+      <a class="is-active" href="works.html"><span data-zh>开源作品</span><span data-en>Works</span></a>
+      <a href="blog.html"><span data-zh>博客</span><span data-en>Blog</span></a>
+    </nav>
+    <div class="site-tools">
+      <button class="tool-button language-button" type="button" aria-label="Switch to English">
+        <span data-zh>EN</span><span data-en>中</span>
+      </button>
+      <button class="tool-button theme-button" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <p class="page-kicker">Open source / <span data-zh>公开搭建</span><span data-en>Building in public</span></p>
+      <h1>
+        <span data-zh>把想到的小东西，<br>真的做出来。</span>
+        <span data-en>Small ideas,<br>made real.</span>
+      </h1>
+      <p class="page-lede">
+        <span data-zh>这些项目大多从具体的麻烦开始：下载太分散、工作流不顺手、数据需要更直观的解释。代码公开，迭代也公开。</span>
+        <span data-en>Most of these start with a concrete annoyance: scattered downloads, clumsy workflows, or data that needs a clearer explanation. The code is public, and so is the iteration.</span>
+      </p>
+      <a class="button button-primary" href="https://github.com/kikulmj" target="_blank" rel="me noopener">
+        <span data-zh>在 GitHub 查看全部</span><span data-en>Explore everything on GitHub</span>
+      </a>
+    </section>
+
+    <section class="section works-section" aria-labelledby="works-title">
+      <header class="section-heading">
+        <p class="section-index" aria-hidden="true">W</p>
+        <div>
+          <h2 id="works-title"><span data-zh>选出来的项目</span><span data-en>Selected projects</span></h2>
+          <p class="section-caption">
+            <span data-zh>先放三件最能代表当前方向的作品。</span>
+            <span data-en>Three projects that best show what I’m exploring now.</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="work-list">
+        <article class="work-item">
+          <div class="work-heading">
+            <p class="work-type">CLI / TUI</p>
+            <h3>dler</h3>
+          </div>
+          <div class="work-body">
+            <p>
+              <span data-zh>一个 Codex 风格的 <code>yt-dlp</code> 终端界面，为 Omarchy 的日常下载工作流准备。把常见操作收进更顺手的 TUI 和命令行入口。</span>
+              <span data-en>A Codex-inspired <code>yt-dlp</code> terminal interface built for everyday Omarchy download workflows, with a focused TUI and command-line entry points.</span>
+            </p>
+            <ul class="tag-list" aria-label="技术标签">
+              <li>Python</li><li>yt-dlp</li><li>TUI</li>
+            </ul>
+            <a class="project-link" href="https://github.com/kikulmj/dler" target="_blank" rel="noopener">
+              <span data-zh>查看项目</span><span data-en>View project</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-heading">
+            <p class="work-type">Developer tool</p>
+            <h3>dsh-jupyter</h3>
+          </div>
+          <div class="work-body">
+            <p>
+              <span data-zh>给 DeepSeek Harness Web GUI 提供的 notebook 风格工作台和本地 shell，让代码、执行结果与终端在同一个工作空间里更自然地流动。</span>
+              <span data-en>A notebook-style workbench and local shell for the DeepSeek Harness Web GUI, letting code, output, and terminal live more naturally in one workspace.</span>
+            </p>
+            <ul class="tag-list" aria-label="技术标签">
+              <li>TypeScript</li><li>Jupyter</li><li>Developer tools</li>
+            </ul>
+            <a class="project-link" href="https://github.com/kikulmj/dsh-jupyter" target="_blank" rel="noopener">
+              <span data-zh>查看项目</span><span data-en>View project</span> ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div class="work-heading">
+            <p class="work-type">Data / Analysis</p>
+            <h3>hohhot-temp-data-analysis</h3>
+          </div>
+          <div class="work-body">
+            <p>
+              <span data-zh>呼和浩特气温数据分析练习：从数据清洗、统计分析到可视化，把一组看起来普通的数据变成可以解释的观察。</span>
+              <span data-en>A study of Hohhot temperature data, from cleaning and statistical analysis to visualization, turning an ordinary dataset into observations that can be explained.</span>
+            </p>
+            <ul class="tag-list" aria-label="技术标签">
+              <li>Jupyter</li><li>Pandas</li><li>Data visualization</li>
+            </ul>
+            <a class="project-link" href="https://github.com/kikulmj/hohhot-temp-data-analysis" target="_blank" rel="noopener">
+              <span data-zh>查看项目</span><span data-en>View project</span> ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section lab-note" aria-labelledby="lab-note-title">
+      <header class="section-heading compact-heading">
+        <p class="section-index" aria-hidden="true">+</p>
+        <div>
+          <h2 id="lab-note-title"><span data-zh>下一件作品</span><span data-en>Next project</span></h2>
+        </div>
+      </header>
+      <div class="lab-note-body">
+        <p class="large-copy">
+          <span data-zh>还没有取好名字。它可能会来自一次很烦的重复操作，也可能只是一个“如果这样会更顺手”的念头。</span>
+          <span data-en>It doesn’t have a name yet. It may come from a repetitive task that annoys me, or just a thought: “wouldn’t this be nicer if…”</span>
+        </p>
+        <p>
+          <span data-zh>有新东西时会放到这里，也会同步到 GitHub。</span>
+          <span data-en>New work will land here and on GitHub when it’s ready.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span>© <span data-year>2026</span> Kiku</span>
+      <span data-zh>保持好奇，偶尔重启。</span>
+      <span data-en>Stay curious. Reboot occasionally.</span>
+    </p>
+    <nav aria-label="社交链接">
+      <a href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
+    </nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

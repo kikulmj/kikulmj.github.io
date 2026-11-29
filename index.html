@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiku · 夜航档案</title>
+  <meta name="description" content="Kiku 的个人网站：中南民族大学学生，记录开源作品、技术学习与玩机避坑。">
+  <meta name="theme-color" content="#070914">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kiku · 夜航档案">
+  <meta property="og:description" content="还在成形，正适合继续写。一个数据科学学生的公开实验室。">
+  <meta property="og:url" content="https://kikulmj.github.io/">
+  <meta property="og:image" content="https://kikulmj.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kikulmj.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const theme = localStorage.getItem("kiku-theme");
+      const lang = localStorage.getItem("kiku-lang");
+      if (theme) document.documentElement.dataset.theme = theme;
+      if (lang) {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      }
+    } catch {}
+  </script>
+</head>
+<body data-title-zh="Kiku · 夜航档案" data-title-en="Kiku · Night Flight Notes">
+  <a class="skip-link" href="#main">
+    <span data-zh>跳到正文</span><span data-en>Skip to content</span>
+  </a>
+
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kiku 首页">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-copy">
+        <strong>Kiku</strong>
+        <span data-zh>夜航档案</span><span data-en>Night Flight Notes</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a class="is-active" href="index.html">
+        <span data-zh>关于</span><span data-en>About</span>
+      </a>
+      <a href="works.html">
+        <span data-zh>开源作品</span><span data-en>Works</span>
+      </a>
+      <a href="blog.html">
+        <span data-zh>博客</span><span data-en>Blog</span>
+      </a>
+    </nav>
+
+    <div class="site-tools">
+      <button class="tool-button language-button" type="button" aria-label="Switch to English">
+        <span data-zh>EN</span><span data-en>中</span>
+      </button>
+      <button class="tool-button theme-button" type="button" aria-label="切换深浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-zh>中南民族大学 · 数据科学在读</span>
+          <span data-en>South-Central Minzu University · Data Science</span>
+        </p>
+        <h1 id="hero-title">
+          <span class="hero-line hero-line-one" data-zh>还没定型，</span>
+          <span class="hero-line hero-line-two" data-zh>正好继续写。</span>
+          <span class="hero-line hero-line-one" data-en>Still taking shape.</span>
+          <span class="hero-line hero-line-two" data-en>That’s the point.</span>
+        </h1>
+        <p class="hero-lede">
+          <span data-zh>我是 Kiku，一名数据科学学生。这里是一间公开实验室：收纳正在做的开源小工具，也留下折腾电脑时踩过的坑。</span>
+          <span data-en>I’m Kiku, a data-science student. This is a public lab for the small open-source tools I’m building and the computer problems I’ve managed to survive.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="works.html">
+            <span data-zh>看看在做什么</span><span data-en>See what I’m building</span>
+          </a>
+          <a class="text-link" href="blog.html">
+            <span data-zh>读点记录</span><span data-en>Read the notes</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="signal-panel" aria-label="状态面板">
+        <div class="signal-topline">
+          <span class="signal-id">KIKU / SIGNAL 01</span>
+          <span class="signal-clock" data-clock>Wuhan · --:--</span>
+        </div>
+        <div class="signal-visual" aria-hidden="true">
+          <div class="signal-orbit signal-orbit-outer"></div>
+          <div class="signal-orbit signal-orbit-inner"></div>
+          <div class="signal-crosshair"></div>
+          <div class="signal-pulse"></div>
+          <p class="signal-word">
+            <span>未</span><span>定</span><span>型</span>
+          </p>
+          <span class="signal-scan"></span>
+        </div>
+        <div class="signal-status">
+          <span data-zh>状态 / 缓慢但持续地构建中</span>
+          <span data-en>Status / Building slowly, and still building</span>
+          <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <header class="section-heading">
+        <p class="section-index" aria-hidden="true">A</p>
+        <div>
+          <h2 id="about-title">
+            <span data-zh>关于我</span><span data-en>About</span>
+          </h2>
+          <p class="section-caption">
+            <span data-zh>先把人放进来，再把作品慢慢补上。</span>
+            <span data-en>A person first; the work will follow.</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="about-layout">
+        <div class="about-story">
+          <p class="large-copy">
+            <span data-zh>我正在中南民族大学学习数据科学，平时喜欢把零散的想法做成能运行的小产品，也会因为一个桌面环境、一行配置或一个奇怪的报错折腾到很晚。</span>
+            <span data-en>I study data science at South-Central Minzu University. I like turning loose ideas into small working products, and I have spent more than one late night on a desktop environment, a single config line, or a very strange error.</span>
+          </p>
+          <p>
+            <span data-zh>这个网站暂时没有一份宏大的内容计划。比较确定的是：我会在这里发布自己维护的开源项目，也会把玩 Linux、桌面工具和学习过程中真正有用的避坑经验写下来。</span>
+            <span data-en>There isn’t a grand content strategy here yet. What is clear: I’ll publish the open-source projects I maintain, and write down the useful lessons from Linux, desktop tools, and learning that were hard-earned.</span>
+          </p>
+        </div>
+
+        <dl class="fact-list">
+          <div>
+            <dt><span data-zh>坐标</span><span data-en>Base</span></dt>
+            <dd>Wuhan · 武汉</dd>
+          </div>
+          <div>
+            <dt><span data-zh>专业</span><span data-en>Major</span></dt>
+            <dd><span data-zh>数据科学</span><span data-en>Data Science</span></dd>
+          </div>
+          <div>
+            <dt><span data-zh>常驻终端</span><span data-en>Often in</span></dt>
+            <dd>Python / TypeScript / Linux</dd>
+          </div>
+          <div>
+            <dt><span data-zh>工作方式</span><span data-en>Method</span></dt>
+            <dd><span data-zh>学习、动手、踩坑、写下来</span><span data-en>Learn, build, break, write it down</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section now-section" aria-labelledby="now-title">
+      <header class="section-heading compact-heading">
+        <p class="section-index" aria-hidden="true">N</p>
+        <div>
+          <h2 id="now-title"><span data-zh>最近在忙</span><span data-en>Now</span></h2>
+        </div>
+      </header>
+      <ol class="now-list">
+        <li>
+          <span class="now-marker" aria-hidden="true"></span>
+          <p>
+            <span data-zh>继续打磨两个小工具：一个终端下载器，以及一个 notebook 风格的工作台。</span>
+            <span data-en>Polishing two small tools: a terminal downloader and a notebook-style workbench.</span>
+          </p>
+          <time datetime="2026-11">2026.11</time>
+        </li>
+        <li>
+          <span class="now-marker" aria-hidden="true"></span>
+          <p>
+            <span data-zh>整理 Linux 和桌面环境里那些“早点知道就好了”的配置。</span>
+            <span data-en>Collecting the Linux and desktop settings I wish I had known sooner.</span>
+          </p>
+          <time datetime="2026-11">2026.11</time>
+        </li>
+        <li>
+          <span class="now-marker" aria-hidden="true"></span>
+          <p>
+            <span data-zh>给这个网站找到真正值得长期写下去的主题。</span>
+            <span data-en>Finding the themes genuinely worth writing about here long term.</span>
+          </p>
+          <time datetime="2026-11">2026.11</time>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span>© <span data-year>2026</span> Kiku</span>
+      <span data-zh>保持好奇，偶尔重启。</span>
+      <span data-en>Stay curious. Reboot occasionally.</span>
+    </p>
+    <nav aria-label="社交链接">
+      <a href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
