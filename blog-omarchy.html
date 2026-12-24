@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omarchy 多设备折腾记录 · Kiku</title>
+  <title>我的 Omarchy 多设备配置：媒体库、平板副屏、scrcpy 与 Tailscale · Kiku</title>
   <meta name="description" content="Omarchy 多设备折腾记录：Caddy 媒体库、平板手写副屏、scrcpy 控手机、Tailscale 跨网段。">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog-luks-btrfs.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224p">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -143,48 +143,21 @@
           </button>
         </div>
       </header>
-
-      <main id="main" class="workspace workspace-wide">
-        <a class="article-back" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-
-        <div class="article-layout">
-          <article class="prose">
-            <header class="article-header">
-              <div class="post-meta-row" style="margin-bottom:0">
-                <span class="badge badge-green">SYSTEMS · <span data-zh>玩机与避坑</span><span data-en>Systems</span></span>
-                <span class="badge badge-neutral"><span data-zh>第 3 篇</span><span data-en>Post #3</span></span>
-              </div>
-              <h1>Omarchy 多设备折腾记录</h1>
-              <p class="article-subtitle">媒体库、平板副屏、scrcpy 与 Tailscale。不买云盘订阅，也不折腾路由器端口转发，一台 Linux 电脑串起手机和平板。</p>
-              <div class="article-meta-bar">
-                <span>Kiku</span>
-                <span>2026.12.24</span>
-                <span><span data-zh>约 7 分钟阅读</span><span data-en>~7 min read</span></span>
-                <span>Omarchy · Caddy · Sunshine · scrcpy · Tailscale</span>
-              </div>
-            </header>
-<p>手里同时有电脑、手机和平板之后，需求其实很朴素：</p>
+<p>当你手里有电脑有平板和手机后,你可能跟我有一样的需求</p>
 <ol>
-<li><strong>电脑当媒体库服务器</strong>：音视频都躺在电脑里，手机直接看、直接听，不想来回拷文件。</li>
-<li><strong>平板当手写拓展屏</strong>：看文档或听课时，把平板变成电脑的另一块屏幕，能直接用笔写画。</li>
+<li><strong>电脑当媒体库服务器</strong>：音视频存储在电脑上，在手机上看、听电脑上的音视频。</li>
+<li><strong>平板当手写拓展屏</strong>：看文档或听课时，把平板变成电脑的另一块屏幕，用触控笔批注。</li>
 <li><strong>电脑上顺手操作手机</strong>：写代码时不用一直低头拿手机，熄屏投到桌面用键盘打字。</li>
-<li><strong>离开局域网也能连上</strong>：校园网、访客 Wi-Fi 经常开 AP 隔离，出门只有流量时，还得能安全连回电脑。</li>
+<li><strong>离开局域网也能连上</strong>：校园网、访客 Wi-Fi 经常开 AP 隔离，出门只有流量时，能安全连回电脑。</li>
 </ol>
-<p>下面是我现在在 <strong>Omarchy（Arch + Hyprland Lua 配置）</strong> 上稳定跑着的一套方案。所有路径、IP 和域名都换成了占位符，方便你自己照着改。</p>
-<h2 id="prereqs">先说清前提</h2>
-<ul>
-<li>电脑是 Omarchy（Arch + Hyprland），其他 Arch 系发行版改改包名也能用；非 Hyprland 的虚拟屏部分要换方案</li>
-<li>手机是 Android（红米），平板支持 Moonlight；scrcpy 那节只对 Android 有效</li>
-<li>媒体库没有登录鉴权，整套东西只跑在可信局域网和自己的 Tailnet 里，不映射公网</li>
-<li>文中 <code>&lt;USER&gt;</code>、<code>&lt;HOSTNAME&gt;</code>、局域网 IP 都是占位符，照着换成自己的</li>
-</ul>
-<h2 id="overview">整体怎么串起来的</h2>
+<p>下面是我在 <strong>Omarchy（Arch + Hyprland Lua 配置）</strong> 上跑着的一套方案。所有路径、IP 和域名都换成了占位符，方便你自己照着改。</p>
+<h2 id="s1">整体怎么串起来的</h2>
 <p>先配好基础工具和系统服务：</p>
 <pre><code>sudo pacman -S caddy sunshine scrcpy android-tools tailscale jq ufw avahi
 sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service</code></pre>
 <p>分工很简单：</p>
 <ul>
-<li><strong>Caddy</strong>（<code>8080</code>）在局域网里托管媒体目录和单文件网页播放器（<code>caddy_phone</code> / Lumen 映室）。</li>
+<li><strong>Caddy</strong>（<code>8080</code>）在局域网里托管媒体目录和单文件网页播放器（<code>caddy_phone</code> / Lumen 映室）［这是我自己的媒体工作目录和网页播放器名称］。</li>
 <li><strong>Hyprland 虚拟显示器 + Sunshine</strong> 只把一块独立的 <code>HEADLESS</code> 副屏推流给平板的 <strong>Moonlight</strong>，并且静音。</li>
 <li><strong><code>scrcpy</code></strong> 通过 USB 在电脑桌面控手机。</li>
 <li><strong>Tailscale + <code>tailscale serve</code></strong> 负责跨网段打通一切，只对自己的 Tailnet 开放，不碰公网。</li>
@@ -193,8 +166,9 @@ sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service<
 手机（USB / ADB）    ── scrcpy -S --keyboard=uhid     ──▶ 桌面直接控手机
 平板（Moonlight）    ── LAN / USB 网络共享            ──▶ Sunshine ◀── HEADLESS-3 虚拟屏
 手机 / 平板          ── Taildrop                      ──▶ ~/Downloads/</code></pre>
-<h2 id="media">一、媒体库服务器：Caddy + <code>caddy_phone</code></h2>
-<p>我不想为了做媒体库把散落在各个目录的文件重新搬来搬去，也不想上 Jellyfin 那种重型套件。最后的解法是 <strong>Caddy + 一个单文件网页播放器 <code>index.html</code>（Lumen / 映室）</strong>：页面和音视频文件同源，手机端完全没有跨域烦恼。</p>
+<hr>
+<h2 id="s2">一、媒体库服务器：Caddy + <code>caddy_phone</code></h2>
+<p>我自己的媒体库是散落在多个目录里面的文件，而且我也不想上 Jellyfin 那种重型套件。最后的办法 <strong>Caddy + 一个单文件网页播放器 <code>index.html</code>（Lumen / 映室）</strong>：页面和音视频文件同源，手机端也没有跨域烦恼。</p>
 <p>项目放在 <code>~/Work/caddy_phone/</code>：</p>
 <pre><code>~/Work/caddy_phone/
 ├── Caddyfile                        # 路由映射
@@ -204,7 +178,7 @@ sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service<
 │   ├── install-lumen-service.sh     # 校验 + 安装服务和 CLI
 │   └── lumen                        # 管理命令（start/stop/restart/status/logs）
 └── android/                         # 可选：原生 Android WebView 包装工程</code></pre>
-<h3 id="1-caddyfile">1. 写好 <code>Caddyfile</code></h3>
+<h3>1. 写好 <code>Caddyfile</code></h3>
 <p>最简的纯媒体服务器配置长这样：</p>
 <pre><code>:8080 {
 	bind 0.0.0.0
@@ -234,9 +208,9 @@ sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service<
 		file_server
 	}
 }</code></pre>
-<p>三个容易漏的细节：</p>
+<p>需要注意的三个细节：</p>
 <ul>
-<li><code>bind 0.0.0.0</code> 确保监听所有 IPv4 网卡，别只绑回环地址。</li>
+<li><code>bind 0.0.0.0</code> 确保监听所有 IPv4 网卡，不要只绑回环地址。</li>
 <li><code>handle_path</code> 会自动剥掉 <code>/music</code> 前缀再去 <code>root</code> 下找文件。</li>
 <li><strong><code>file_server browse</code> 不能省</strong>——网页播放器就是靠读 Caddy 生成的目录列表来同步文件的。</li>
 </ul>
@@ -244,8 +218,8 @@ sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service<
 <p>别忘了在 <code>index.html</code> 里把 <code>sources</code> 和路由对齐，不然新目录配好了也不会自动出现在播放器里：</p>
 <pre><code>sources: [&quot;/music/&quot;, &quot;/video/&quot;, &quot;/clips/&quot;],</code></pre>
 <blockquote><p>不要用 <code>file://</code> 直接双击打开 <code>index.html</code>，列表和播放进度都会不正常。</p></blockquote>
-<h3 id="2-systemd">2. 挂成用户级 systemd 常驻</h3>
-<p>我希望关掉终端甚至重新登录后，媒体库依然在线。<code>deploy/lumen.service</code> 里顺手加了启动前校验：</p>
+<h3>2. 挂成用户级 systemd 常驻</h3>
+<p>我希望关掉终端甚至重新登录后，媒体库依然在线。所以在<code>deploy/lumen.service</code> 里加了启动前校验：</p>
 <pre><code>[Unit]
 Description=Lumen Caddy media server
 
@@ -263,12 +237,13 @@ WantedBy=default.target</code></pre>
 <pre><code>systemctl --user daemon-reload
 systemctl --user enable --now lumen.service
 loginctl enable-linger &quot;$USER&quot;</code></pre>
-<p>平时就用 <code>lumen</code>、<code>lumen restart</code>、<code>lumen status</code>、<code>lumen logs 100</code> 管它。放行防火墙端口后：</p>
+<p>平时用 <code>lumen</code>、<code>lumen restart</code>、<code>lumen status</code>、<code>lumen logs 100</code> 等命令管理。放行防火墙端口后：</p>
 <pre><code>sudo ufw allow 8080/tcp</code></pre>
-<p>手机连同一个 Wi-Fi，打开 <code>http://&lt;电脑局域网IP&gt;:8080/</code>（或者借助 <code>avahi-daemon</code> 打开 <code>http://&lt;HOSTNAME&gt;.local:8080/</code>）就能直接播。想在通知栏和锁屏切歌的话，<code>android/</code> 目录下还放了一个 WebView 套壳工程（带前台服务、唤醒锁和 MediaSession），构建时用 <code>-PyingshiServerUrl=http://&lt;电脑局域网IP&gt;:8080/</code> 指定默认地址即可；换网络连不上时也会弹窗让你改。</p>
-<h2 id="tablet">二、平板手写拓展屏：Hyprland 虚拟屏 + Sunshine + Moonlight</h2>
-<p>市面上的商业副屏软件对 Linux Wayland 支持普遍一般，不如自己拼：<strong>Hyprland 开一块虚拟显示器（<code>HEADLESS-3</code>）→ Sunshine 只抓这一块屏并且静音 → 平板用 Moonlight 连进来。</strong> 主屏分辨率和电脑声音完全不被打扰。</p>
-<h3 id="1-monitors-lua">1. 在 <code>monitors.lua</code> 里留好虚拟屏位置</h3>
+<p>手机连同一个 Wi-Fi，打开 <code>http://&lt;电脑局域网IP&gt;:8080/</code>，当然你也可以使用android-tools做一个webview的安卓app</p>
+<hr>
+<h2 id="s3">二、平板手写拓展屏：Hyprland 虚拟屏 + Sunshine + Moonlight</h2>
+<p><strong>Hyprland 开一块虚拟显示器（<code>HEADLESS-3</code>）→ Sunshine 只抓这一块屏并且静音 → 平板用 Moonlight 连进来。</strong> 主屏分辨率和电脑声音完全不被打扰。</p>
+<h3>1. 在 <code>monitors.lua</code> 里留好虚拟屏位置</h3>
 <p>Omarchy 用 Lua 配 Hyprland。先看 <code>hyprctl monitors</code>：比如我的主屏是 <code>2880x1800</code>、<code>scale = 1.6</code>，逻辑宽度正好是 <code>2880 / 1.6 = 1800</code>。所以把虚拟屏摆在 <code>position = &quot;1800x0&quot;</code>，它就会严丝合缝贴在主屏右边。</p>
 <p>编辑 <code>~/.config/hypr/monitors.lua</code>：</p>
 <pre><code>-- 主屏（按本机实际修改）
@@ -280,7 +255,7 @@ hl.monitor({ output = &quot;HEADLESS-3&quot;, mode = &quot;2560x1600@60&quot;, p
 <pre><code>hyprctl output create headless HEADLESS-3
 # 用完收工
 hyprctl output remove HEADLESS-3</code></pre>
-<h3 id="2-sunshine-debug">2. 配 Sunshine：只采集副屏、关音频、别开 debug 日志</h3>
+<h3>2. 配 Sunshine：只采集副屏、关音频、别开 debug 日志</h3>
 <p>先给二进制授权 Wayland 采集所需的 capability：</p>
 <pre><code>sudo setcap cap_sys_admin,cap_sys_nice=p &quot;$(readlink -f &quot;$(which sunshine)&quot;)&quot;</code></pre>
 <p>然后写 <code>~/.config/sunshine/sunshine.conf</code>：</p>
@@ -295,7 +270,7 @@ stream_audio = disabled</code></pre>
 </ul>
 <p>启动 Sunshine 后在电脑浏览器打开 <code>https://localhost:47990</code> 配对平板，也可以用这句确认抓对了屏：</p>
 <pre><code>grep &quot;Selected monitor&quot; ~/.config/sunshine/sunshine.log | tail -n 5</code></pre>
-<h3 id="3-wi-fi-usb">3. 连接方式：Wi-Fi 或 USB 网络共享</h3>
+<h3>3. 连接方式：Wi-Fi 或 USB 网络共享</h3>
 <p>走局域网 Wi-Fi 时放行 Sunshine 端口：</p>
 <pre><code>sudo ufw allow 47984:47990/tcp
 sudo ufw allow 48010/tcp
@@ -309,7 +284,8 @@ sudo ufw allow in on &lt;USB网卡名&gt; to any port 48000:48010 proto udp
 sudo ufw reload</code></pre>
 <blockquote><p>很多人会尝试用 <code>adb reverse</code> 转发 Sunshine 端口，但它对画面串流依赖的 UDP 转发支持并不稳定，实操下来远不如 USB 网络共享省心。</p></blockquote>
 <p>最后在平板 Moonlight 设置里把输入模式切到<strong>触控屏 / 直接点按（Touchscreen）</strong>，不要用模拟鼠标模式，手写笔才能指哪打哪。</p>
-<h2 id="scrcpy">三、电脑上直接控手机：<code>scrcpy</code></h2>
+<hr>
+<h2 id="s4">三、电脑上直接控手机：<code>scrcpy</code></h2>
 <p>装完 <code>scrcpy</code> 和 <code>android-tools</code>，手机打开「开发者选项 → USB 调试」。小米 / 红米这类系统还要多开一个 <strong>「USB 调试（安全设置）」</strong>，否则只能看画面、点不动。连上线后先 <code>adb devices -l</code> 确认一下。</p>
 <p>我把常用的参数写进了 <code>~/.local/share/applications/scrcpy.desktop</code>，直接从启动器开：</p>
 <pre><code>[Desktop Entry]
@@ -329,7 +305,8 @@ StartupNotify=false</code></pre>
 </ul>
 <p>想更省事的话，也可以在 <code>~/.config/hypr/bindings.lua</code> 里绑个快捷键一键唤起：</p>
 <pre><code>o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;scrcpy&quot;, { launch = &quot;scrcpy -S --keyboard=uhid&quot; })</code></pre>
-<h2 id="tailscale">四、离开局域网之后：Tailscale 串起一切</h2>
+<hr>
+<h2 id="s5">四、离开局域网之后：Tailscale 串起一切</h2>
 <p>前面几样在家里 Wi-Fi 很好用，但一到校园网、访客 Wi-Fi（AP 隔离）或者出门用流量，局域网 IP 就全废了。用 <strong>Tailscale</strong> 把设备拉进同一个私有网络，不用公网 IP，也不用改路由器。</p>
 <p>先登录并放行直连端口（UDP <code>41641</code> 能让两端尽量走 P2P 直连，少绕中继）：</p>
 <pre><code>sudo systemctl enable --now tailscaled.service
@@ -351,15 +328,8 @@ tailscale serve --bg --https=8443 5174</code></pre>
 tailscale serve status
 tailscale netcheck
 tailscale serve reset   # 配乱了就重置重来</code></pre>
-<h2 id="debug">排查速查</h2>
-<p>出问题先按这个顺序看，基本不用翻日志大海捞针：</p>
-<ul>
-<li><strong>媒体库打不开</strong>：<code>lumen status</code> 看服务活没活 → 手机和电脑是不是同一 Wi-Fi → <code>sudo ufw status</code> 看 8080 放行没</li>
-<li><strong>平板连不上 Sunshine</strong>：<code>hyprctl monitors</code> 确认 <code>HEADLESS-3</code> 在 → <code>grep &quot;Selected monitor&quot; ~/.config/sunshine/sunshine.log</code> 看抓的屏对不对 → Moonlight 里填的是不是电脑当前 IP</li>
-<li><strong>scrcpy 只能看不能点</strong>：小米/红米没开「USB 调试（安全设置）」，或者换根只能充电的线</li>
-<li><strong>出门连不上</strong>：<code>tailscale status</code> 看两端在不在线 → <code>tailscale serve status</code> 看代理还在不在 → 还不行就 <code>tailscale netcheck</code> 看是不是被网络挡了直连</li>
-</ul>
-<h2 id="pitfalls">最后几个容易踩的坑</h2>
+<hr>
+<h2 id="s6">最后几个容易踩的坑</h2>
 <ul>
 <li><strong>别敲 <code>ufw reset</code></strong>：会把 LocalSend、容器网络、Sunshine 这些放行规则一口气全清空。</li>
 <li><strong>媒体库没有登录鉴权</strong>：只在可信局域网和 Tailnet 里开，别直接映射到公网。</li>
@@ -379,12 +349,12 @@ tailscale serve reset   # 配乱了就重置重来</code></pre>
           <aside class="article-toc" aria-label="文章目录">
             <p class="outline-title"><span data-zh>目录</span><span data-en>Contents</span></p>
             <ul class="toc-list">
-              <li><a href="#prereqs"><span data-zh>前提</span><span data-en>Prereqs</span></a></li>
-              <li><a href="#media"><span data-zh>媒体库</span><span data-en>Media</span></a></li>
-              <li><a href="#tablet"><span data-zh>平板副屏</span><span data-en>Tablet</span></a></li>
-              <li><a href="#scrcpy"><span data-zh>scrcpy</span><span data-en>scrcpy</span></a></li>
-              <li><a href="#tailscale"><span data-zh>Tailscale</span><span data-en>Tailscale</span></a></li>
-              <li><a href="#debug"><span data-zh>排查速查</span><span data-en>Debug</span></a></li>
+              <li><a href="#s1">整体怎么串起来的</a></li>
+              <li><a href="#s2">一、媒体库服务器：Caddy + caddy_phone</a></li>
+              <li><a href="#s3">二、平板手写拓展屏：Hyprland 虚拟屏 + Sunshine + Moonlight</a></li>
+              <li><a href="#s4">三、电脑上直接控手机：scrcpy</a></li>
+              <li><a href="#s5">四、离开局域网之后：Tailscale 串起一切</a></li>
+              <li><a href="#s6">最后几个容易踩的坑</a></li>
             </ul>
           </aside>
         </div>
@@ -402,6 +372,6 @@ tailscale serve reset   # 配乱了就重置重来</code></pre>
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261224p"></script>
+  <script src="script.js?v=20261225a"></script>
 </body>
 </html>

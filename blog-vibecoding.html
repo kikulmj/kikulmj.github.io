@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog-vibecoding.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224p">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -143,63 +143,40 @@
           </button>
         </div>
       </header>
-
-      <main id="main" class="workspace workspace-wide">
-        <a class="article-back" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-
-        <div class="article-layout">
-          <article class="prose">
-            <header class="article-header">
-              <div class="post-meta-row" style="margin-bottom:0">
-                <span class="badge badge-purple">VIBE CODING · 随笔</span>
-                <span class="badge badge-neutral"><span data-zh>第 1 篇</span><span data-en>Essay #1</span></span>
-              </div>
-              <h1>关于 vibecoding 的一些经历和看法</h1>
-              <p class="article-subtitle">从工具到能力，从第一次 vibecoding 到看见模型的局限。</p>
-              <div class="article-meta-bar">
-                <span>Kiku</span>
-                <span>2026.12</span>
-                <span><span data-zh>约 4 分钟阅读</span><span data-en>~4 min read</span></span>
-              </div>
-            </header>
-
-            <h2 id="tools-not-ability">工具不是能力</h2>
-            <p>我用过 OpenClaw、Hermes、mimoclaw、Claude Code、dsh、Codex。但它们只是工具。只有嘉豪才会到处炫耀自己用过多少款 AI Agent——就像一本正经地数自己用过晨光、小米、得力。笔的握感当然不同，但我不是产品经理，挑一支顺手的用就行。买了笔，也不会自动解锁好字迹。</p>
-            <p>工具迭代太快，值得积累的是通用能力，和把一个工具用透的经验。什么是通用能力，我说不清，也不替别人下定义。下面只是我的经历和看法。</p>
-
-            <h2 id="first-exploration">对 AI Agent 的最初探索</h2>
-            <p>今年二三月，OpenClaw 刚火到国内，安装远没有现在方便：配依赖、配环境，不同 Agent 还依赖不同版本的 Node.js。那时我连命令行是什么都不知道，只能一边问网页端 AI，一边翻《Linux 命令行与 Shell 脚本编程大全》，最后把 Agent 部署进 WSL，Python、C、Node.js 环境也一并搬了进去，当作试炼场。</p>
-            <p>那阵子各家都在送额度：小米两个账号薅了 14 亿 token，LongCat 每天 200 万免费 token。我几乎没花钱，把各种工具体验了一遍。驱动我的兴趣很简单：整理磁盘文件，接进 QQ、微信逗朋友。也就是在这个过程中，我对电脑、Linux 和 shell 有了一点真正的了解。</p>
-
-            <h2 id="dsh-jupyter">dsh-jupyter——第一次 vibecoding</h2>
-            <p>暑假学了一点 Git，赶上 dsh 发布开发者版本，社区插件生态正热。我是数据科学专业，平时用 Jupyter 频繁，就想：能不能让 dsh 的网页界面也支持编辑和运行 Jupyter，做成类似 Colab 的体验？</p>
-            <p>回头看，这是典型的许愿式编程。我花了二十块钱，做出一个垃圾，然后跟 AI 说「我想做一个跟 Colab 一样的」。钱都花了，总不能认输。退而求其次，参考 dsh-web 的文本预览和编辑，做了一个能预览、能编辑 Jupyter 的插件。通宵一晚做出 demo，还被插件商店收录——那会儿真觉得 AI 太强了。</p>
-            <p>后来官方破坏性更新，插件用不了了；官方陆续内置文件预览、终端、远程服务器，一些社区插件就这样被版本更新「创死」。这让我意识到：有想法时先别让 Agent 直接开干，接上 GitHub MCP 查查有没有现成的。不要为了 vibecoding 而去 vibecoding，GitHub 上已经有很多足够好的项目。</p>
-            <p>那会儿还流行「破甲模型」。我胆子小，只敢用 Claude Code 逆向 chat.deepseek.com，把反代接进 dsh，结果被封号十天。从此洗心革面。丢掉 dsh 之前，我给 dsh-jupyter 做了最后一次维护，发了 npm 版本。在我看来，它始终只是个玩具，一次 vibecoding 体验。</p>
-            <p>很多人看起来在用 AI 创造，实际上仍在消费，只不过消费的是名为「创造」的欲望。这句话是我抄来的，但很贴切：我自己也 vibecoding 过不少无意义的东西，浪费了很多 token。</p>
-
-            <h2 id="model-limits">模型的局限</h2>
-            <p>越深入使用越会发现，大模型说到底还是机器学习模型，没有跳出机器学习的边界。新模型发布越来越像游戏版本更新：今天削弱这个，明天增强那个。发布会演示再震撼，工程能力上从业者依然颇有微词。</p>
-            <p>我自己的体验也是如此：让 AI 修系统盘加密、解决 root 挂载失败，它频繁出错；上下文不足时还特别爱给看似合理、实则误导的建议。评测模型不能只看发布会，要看 benchmark 上的实际表现，比如开源社区的 Benchmark Radar。</p>
-            <p>我不是系统学习者，更像走马观花的体验者。这一年折腾过清理磁盘、调整分区、给开源项目提第一个 issue、逆向各种站点，基本都以失败告终。但最有价值的收获不是「用过多少工具」，而是能凭自己的兴趣，把一些想法真正做出来。</p>
-
-            <h2 id="resources">延伸学习资源</h2>
-            <ul class="resource-links">
-              <li><a href="https://academy.openai.com/" target="_blank" rel="noopener">OpenAI Academy ↗</a></li>
-              <li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Anthropic Academy ↗</a></li>
-              <li><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face Learn ↗</a></li>
-              <li><a href="https://www.deeplearning.ai/courses/" target="_blank" rel="noopener">DeepLearning.AI ↗</a></li>
-              <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn ↗</a></li>
-              <li><a href="https://www.fast.ai/" target="_blank" rel="noopener">fast.ai ↗</a></li>
-              <li><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompt Engineering Guide ↗</a></li>
-              <li><a href="https://github.com/ktwu01/benchmark-radar" target="_blank" rel="noopener">Benchmark Radar ↗</a></li>
-              <li><a href="https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/" target="_blank" rel="noopener">Microsoft Learn ↗</a></li>
-              <li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course ↗</a></li>
-              <li><a href="https://developers.openai.com/cookbook" target="_blank" rel="noopener">OpenAI Cookbook ↗</a></li>
-              <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol ↗</a></li>
-              <li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code Docs ↗</a></li>
-            </ul>
-
+<h2 id="s1">工具不是能力</h2>
+<p>从2026年2月份到现在2026年12月份，我使用用过的ai agent包括 OpenClaw、Hermes、mimoclaw、Claude Code、dsh 和 Codex。但说到底它们只是工具，只有「嘉豪」才会到处吹嘘自己用过多少种 AI Agent。就像有人吹嘘自己用过晨光、小米和得力这些笔一样。不同笔的握感、出墨当然有区别，但我不是产品经理，挑一支顺手的就够了。更何况，买了笔并不会自动解锁好字迹，有了agent不会自动解锁好的项目。</p>
+<p>工具迭代得太快了，五月份的claude code的使用技巧跟十二月份的claude code 使用技巧是不同的，当然学习这些不同并快熟做出应变的能力我觉得可以算是通用能力，你得知道啥是ai agent,llm+harness,我觉得这是最基础的通用能力，我也认为ai时代，我们需要注重通用能力。</p>
+<h2 id="s2">对 AI Agent 的最初探索</h2>
+<p>今年二三月，OpenClaw 刚火到国内，安装还是非常困难的（至少对非程序员是这样的）：要配依赖、搭环境，不同 Agent有时还依赖于 Node.js，你得自己管理它们的版本。但那时我连命令行是什么都不知道，就一边在网页端问 AI，一边翻《Linux 命令行与 Shell 脚本编程大全》。后来摸到了点门道，知道啥是shell,如何通过shell与computer交互，最后终于把 Agent 装进了 WSL，还顺手把 Python、C、Node.js 这些环境也一并搬了进去，当成ai的试炼场。</p>
+<p>那阵子各大模型厂商都在送额度：光小米mimo两个账号我就薅了 14 亿 token，LongCat 每天给 200 万免费 token（当然这些模型质量堪忧）。所以我几乎没花钱，就把各种工具体验了一遍。驱动我探索ai agent的念头其实很简单，就是整理磁盘文件,同时也可以接入QQ 和微信逗逗朋友。也就是在折腾这些事情的过程中，我对电脑、Linux 和 shell 有了一点真正的了解。</p>
+<h2 id="s3"><code>dsh-jupyter</code>——第一次 vibecoding</h2>
+<p>暑假学了点 Git，正好赶上 dsh 发布开发者版本，我就从github拉取源码并按照官方readme.md在本地构建，当时社区开发插件很火热。我是数据科学专业，平时用 Jupyter 很频繁，考虑到我在colab使用gemini铺助编程，就冒出这样一个想法：能不能做一个插件把dsh集成到Jupyter，做成类似 Colab 的体验？</p>
+<p>现在回头看，那就是啥也不知道的「许愿式编程」。可能现在12月份了你有足够的token,有足够强的模型，比如claude-fable-5.2,你可以实现那样的目标，不过至少在八月初的时候，使用deepseek和dsh来开发是不太可能的事，至少需要很长的时间才能做出demo。所以退而求其次，我参考了社区插件<code>dsh-web</code> 的文本预览和编辑功能，改出了一个能预览、能编辑 和运行<code>.ipynb</code> 的插件。通宵一晚上就跑通 demo，后来还被插件商店收录了。那段时间得出的经验就是不要重复造轮子，最好在每次有想法的时候，让你的agent检索一下github，看看有没有相关开源项目的实现。</p>
+<p>那会还流行所谓「破甲模型」。也有各种逆向工程的工具，出于好奇心我也使用Claude Code 逆向过<code>chat.deepseek.com</code>，把它反代接入了dsh，结果喜提十天封号。所以有了能力要注意有所为有所不为，还是要把能力用在正确的有价值的方向。而不是违反用户协议甚至做一些更出格的事情。</p>
+<p>后来我也断断续续 vibecoding 过别的小东西，有些东西我到现在也在一直在使用，比如局域网内的音乐播放器和ytdlp的一个简洁的tui封装。</p>
+<blockquote><p>很多人看起来在用 AI 创造，实际上仍在消费，只不过消费的是名为「创造」的欲望。</p></blockquote>
+<p>这句话我的想法是实际上github有太多现成的东西，你有ai agent从零直接做还不如给你感兴趣的项目提issue或者pr</p>
+<h2 id="s4">模型的局限</h2>
+<p>用得越深就越会发现，大语言模型说到底还是机器学习模型，并没有跳出它的边界。一直在泛化和过拟合之间到处横挑，至于agi啥时候到来我不关心，我的看法是做一个在各个方向表现得平庸的模型不如做一个在特定方向表现得出神入化的模型。</p>
+<p>在我的个人实践过程中，让 AI 帮忙修系统盘加密、排查 root 挂载失败时，它经常出错，这我把它归咎于上下文不够。这种情况它特别爱给出一些看似合理、实则浪费你时间的建议。至于如何解决上下文不足，这我也不是非常懂，至少在你电脑系统都没成功启动，要给ai提供足够上下文，你得给它讲清楚你的设备信息，自上次挂载，你都做了什么才导致挂载失败等等。</p>
+<p>最后就是评测一个模型不能只看发布会，也不能只听别人喊「强」，还是得看 benchmark 上的实际表现，比如开源社区维护的 <a href="https://github.com/ktwu01/benchmark-radar" target="_blank" rel="noopener">Benchmark Radar</a>。普通机器学习模型的评价指标是很全面的，但是llm这边得靠很多专业人士贡献他们专业方向的bechmark了</p>
+<p>我不是那种系统学习者，更像走马观花的体验者。这一年折腾过清理磁盘、调整分区、给开源项目提第一个 issue，也折腾过逆向各种站点——前面几件大多成了，逆向则随着各家安全策略收紧，基本都以失败告终。但对我来说，这一路最有价值的收获并不是「用过多少工具」，而是让我意识到在ai 时代，我能做的事情随着模型能力的增强变得更多了。</p>
+<h2 id="s5">延伸学习资源</h2>
+<ul>
+<li><a href="https://academy.openai.com/" target="_blank" rel="noopener">OpenAI Academy ↗</a> — 官方 AI 应用与开发课程</li>
+<li><a href="https://academy.claude.com/" target="_blank" rel="noopener">Anthropic Academy ↗</a> — Claude 官方课程与学习路径</li>
+<li><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face Learn ↗</a> — 开源模型与机器学习免费课程</li>
+<li><a href="https://www.deeplearning.ai/courses/" target="_blank" rel="noopener">DeepLearning.AI ↗</a> — 生成式 AI、RAG 与 Agent 课程</li>
+<li><a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn ↗</a> — 交互式 Python、数据与机器学习课程</li>
+<li><a href="https://www.fast.ai/" target="_blank" rel="noopener">fast.ai ↗</a> — 面向开发者的实战深度学习课程</li>
+<li><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompt Engineering Guide ↗</a> — 提示词与上下文工程参考</li>
+<li><a href="https://github.com/ktwu01/benchmark-radar" target="_blank" rel="noopener">Benchmark Radar ↗</a> — 持续追踪 AI 评测与基准的开源项目</li>
+<li><a href="https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/" target="_blank" rel="noopener">Microsoft Learn ↗</a> — AI 应用与 Agent 入门路径</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course ↗</a> — Google 官方机器学习速成课</li>
+<li><a href="https://developers.openai.com/cookbook" target="_blank" rel="noopener">OpenAI Cookbook ↗</a> — API 与 Agent 实战示例</li>
+<li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol ↗</a> — Agent 工具与上下文开放协议文档</li>
+<li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code Docs ↗</a> — Claude Code 官方文档</li>
+</ul>
             <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--border-subtle)">
               <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
               <div class="hero-btn-row" style="margin-top:14px">
@@ -213,11 +190,11 @@
           <aside class="article-toc" aria-label="文章目录">
             <p class="toc-heading"><span data-zh>本文目录</span><span data-en>On this page</span></p>
             <ul class="toc-list">
-              <li><a href="#tools-not-ability">工具不是能力</a></li>
-              <li><a href="#first-exploration">对 AI Agent 的最初探索</a></li>
-              <li><a href="#dsh-jupyter">dsh-jupyter 插件开发</a></li>
-              <li><a href="#model-limits">模型的局限</a></li>
-              <li><a href="#resources">延伸学习资源</a></li>
+              <li><a href="#s1">工具不是能力</a></li>
+              <li><a href="#s2">对 AI Agent 的最初探索</a></li>
+              <li><a href="#s3">dsh-jupyter——第一次 vibecoding</a></li>
+              <li><a href="#s4">模型的局限</a></li>
+              <li><a href="#s5">延伸学习资源</a></li>
             </ul>
           </aside>
         </div>
@@ -235,6 +212,6 @@
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261224p"></script>
+  <script src="script.js?v=20261225a"></script>
 </body>
 </html>

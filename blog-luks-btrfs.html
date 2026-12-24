@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog-luks-btrfs.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224p">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -143,111 +143,72 @@
           </button>
         </div>
       </header>
-
-      <main id="main" class="workspace workspace-wide">
-        <a class="article-back" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-
-        <div class="article-layout">
-          <article class="prose">
-            <header class="article-header">
-              <div class="post-meta-row" style="margin-bottom:0">
-                <span class="badge badge-green">SYSTEMS · <span data-zh>玩机与避坑</span><span data-en>Systems</span></span>
-                <span class="badge badge-neutral"><span data-zh>第 2 篇</span><span data-en>Post #2</span></span>
-              </div>
-              <h1>缩小 LUKS + btrfs 分区</h1>
-              <p class="article-subtitle">给双系统腾空间时，加密分区不能直接拖小。先缩文件系统，再缩分区，最后扩回——顺序就是全部。</p>
-              <div class="article-meta-bar">
-                <span>Kiku</span>
-                <span>2026.12.24</span>
-                <span><span data-zh>约 5 分钟阅读</span><span data-en>~5 min read</span></span>
-                <span>LUKS · btrfs · fdisk / parted</span>
-              </div>
-            </header>
-
-            <p>装双系统、调整磁盘布局时，经常要从现有系统分区里切一块空间出来。普通分区用图形工具拖一下就行，但 LUKS 加密 + btrfs 的组合不行：分区里面套着加密层，加密层里面才是文件系统，三层的大小必须对齐，任何一层先被截断，数据就没了。</p>
-            <p>这篇记的是我实际用的顺序和命令。例子里把分区缩到 850G，设备是 <code>/dev/nvme0n1p2</code>，按自己的机器改。</p>
-
-            <h2 id="structure">先搞清结构：三层套娃</h2>
-            <pre><code>/dev/nvme0n1p2          ← 物理分区，fdisk/parted 改的是它
-├─ LUKS 头 (~16MiB)     ← 分区最前面，存密钥槽，千万别动
+<p>因为我是轻薄本只有一块硬盘，我装omarchy和ubuntu双系统、重新规划磁盘时，要从现有的 Linux 分区里切一块空间出来。我是在omarchy系统里面使用fdisk进行分区的，所以这篇文章只是记录如何使用命令行进行分区。</p>
+<p>实际上我是按照“linux命令行与shell脚本编程大全”里面关于磁盘分区的的章节进行操作的，不过 <strong>LUKS 加密 + btrfs</strong> 导致我遇到了坑：物理分区里套着加密层，加密层里才是文件系统。只要外层分区大小小于内层文件系统大小就会导致操作系统启动时root分区挂载失败。</p>
+<p>我把分区缩到了 <code>850G</code>，目标设备是 <code>/dev/nvme0n1p2</code></p>
+<h2 id="s1">搞清文件系统-加密层-分区三层结构</h2>
+<pre><code>/dev/nvme0n1p2          ← 物理分区，fdisk / parted 改的是它
+├─ LUKS 头 (~16MiB)     ← 位于分区最前面，存着密钥槽
 └─ 加密数据区
      ↓ cryptsetup open 解密
    /dev/mapper/root     ← 解密后的虚拟设备，大小 = 分区 − LUKS 头
-     └─ btrfs           ← 真正的文件系统，文件都在这里</code></pre>
-            <p>关键关系只有一条：<strong>LUKS 头 + btrfs ≤ 分区</strong>。不用精确相等。</p>
-            <ul>
-              <li>btrfs 比 mapper 还大时缩分区 → 文件系统尾部被直接截掉，数据损坏，没得救</li>
-              <li>btrfs 比 mapper 小 → 只是闲置几 G，最后 <code>resize max</code> 一键收回</li>
-            </ul>
-            <p>所以策略很明确：宁可多留余量，也不要卡着边界算。余量最后能收回，截断不能撤销。</p>
-
-            <h2 id="principles">原则</h2>
-            <ol>
-              <li><strong>先缩文件系统，再缩分区，最后扩文件系统。</strong>反过来就是截断。</li>
-              <li>btrfs 目标大小 ≥ 已用空间，且比目标分区小几 G（例子里分区 850G，btrfs 先缩到 845g）</li>
-              <li>单位统一用 GiB：fdisk 的 <code>G</code>、btrfs 的 <code>g</code> 都是 GiB，别和 GB 混</li>
-              <li>缩分区只改结束位置，<strong>起始扇区一个都不能变</strong>，变了 LUKS 头就对不上了</li>
-            </ol>
-
-            <h2 id="before">动手前的注意事项</h2>
-            <blockquote>
-              <p>备份。接电源。这一步没有撤销键，断电和误操作都直接作用在数据上。</p>
-            </blockquote>
-            <ul>
-              <li><strong>在 Live USB 里操作</strong>，不要在正在运行的系统上缩自己的根分区。btrfs 在线缩容本身没问题，但改分区表时目标分区必须处于未挂载、未解密状态</li>
-              <li><strong>先确认设备名</strong>：<code>lsblk -f</code> 看清哪个是 LUKS 分区、哪个是 EFI 分区。EFI 分区不要碰，动了开机就进不了系统</li>
-              <li><strong>记下起始扇区</strong>：改分区表前后各看一次 <code>fdisk -l</code>，起始扇区必须一致</li>
-              <li><strong>已用空间留足</strong>：btrfs 缩容目标不能小于已用空间，快照也占地方，<code>btrfs filesystem usage</code> 看的是真实占用</li>
-              <li>解密时不要加 <code>--readonly</code>，只读挂载无法 resize</li>
-              <li><code>cryptsetup close</code> 前必须先 <code>umount</code>，顺序反了会报错甚至留尾巴</li>
-              <li>命令里的空格别漏：<code>cryptsetup open</code>、<code>fdisk /dev/nvme0n1</code>。手滑敲错设备名是这类操作最常见的死法</li>
-            </ul>
-
-            <h2 id="steps">操作</h2>
-            <h3>1. 解密并挂载</h3>
-            <pre><code>cryptsetup open /dev/nvme0n1p2 root
+     └─ btrfs           ← 真正的文件系统</code></pre>
+<p>分区要要保证的不等式是：<strong><code>LUKS 头 + btrfs ≤ 分区</code></strong>。不过不需要算到一个字节都不差。</p>
+<ul>
+<li><strong>btrfs 比 mapper 大时缩分区</strong>：文件系统尾部会被直接截掉，数据会被损坏。</li>
+<li><strong>btrfs 比 mapper 小时</strong>：文件系统空着一些区域没管理，一句<code>resize max</code> 就能一键收回。</li>
+</ul>
+<p>所以要求就是：<strong>多留余量，不卡边界。</strong> 余量能收回，截断后的数据就真没了。</p>
+<h2 id="s2">动手前的注意事项</h2>
+<blockquote><p>备份。插电源。断电和敲错设备名都会直接作用在数据上。</p></blockquote>
+<ul>
+<li><strong>需要在 Live USB 里操作</strong>：btrfs 本身支持在线缩容，但修改分区表时，目标分区必须处于未挂载、未解密的状态，不能正在运行的系统上动自己的根分区。</li>
+<li><strong>看清设备名</strong>：用 <code>lsblk -f</code> 确认哪个是 LUKS 分区、哪个是 EFI 分区。<strong>EFI 分区不能碰</strong></li>
+<li><strong>记下起始扇区</strong>：写分区表前后各看一次 <code>fdisk -l</code>，对比确认起始扇区一字不差。</li>
+<li><strong>别忘了快照也占空间</strong>：<code>btrfs filesystem usage</code> 看的才是真实占用，缩容目标必须留够余量。</li>
+<li>解密时<strong>不要</strong>加 <code>--readonly</code>，只读打开没法 <code>resize</code>。</li>
+<li><code>cryptsetup close</code> 前必须先 <code>umount</code>。</li>
+<li>敲命令别手滑漏空格或写错分区号。</li>
+</ul>
+<h2 id="s3">实际操作</h2>
+<h3>1. 解密并挂载</h3>
+<pre><code>cryptsetup open /dev/nvme0n1p2 root
+mkdir -p /mnt/root
 mount /dev/mapper/root /mnt/root</code></pre>
-
-            <h3>2. 确认已用空间</h3>
-            <pre><code>btrfs filesystem usage /mnt/root</code></pre>
-            <p>看 Used 一行，目标大小必须比它大，并留出余量。</p>
-
-            <h3>3. 缩 btrfs（比目标分区小 5G）</h3>
-            <pre><code>btrfs filesystem resize 845g /mnt/root</code></pre>
-            <p>这一步会把尾部的数据块往前搬，空间越满越慢。等它跑完，不要中途 Ctrl+C。</p>
-
-            <h3>4. 卸载并关闭加密层</h3>
-            <pre><code>umount /mnt/root
+<h3>2. 确认已用空间</h3>
+<pre><code>btrfs filesystem usage /mnt/root</code></pre>
+<p>看<code>Used</code> 那一行：接下来的缩容目标必须大于它，而且最好多留点余量。</p>
+<h3>3. 缩 btrfs（比目标分区小 5 GiB）</h3>
+<pre><code>btrfs filesystem resize 845g /mnt/root</code></pre>
+<p>这一步会把尾部的数据块往前面搬，磁盘越满耗时越久。</p>
+<h3>4. 卸载并关闭加密层</h3>
+<pre><code>umount /mnt/root
 cryptsetup close root</code></pre>
-
-            <h3>5. 缩分区（二选一）</h3>
-            <p>fdisk（util-linux ≥ 2.36 有 resize 命令）：</p>
-            <pre><code>fdisk /dev/nvme0n1
-# p        记下分区 2 起始扇区
-# resize   选分区 2，填 850G
-# p        确认起始扇区没变、大小正确
-# w        写盘</code></pre>
-            <p>或者 parted 一行搞定：</p>
-            <pre><code>parted /dev/nvme0n1 resizepart 2 850GiB</code></pre>
-            <p>写盘前最后检查一次：分区号对不对、起始扇区变没变、大小是不是想要的。确认完再 w。</p>
-
-            <h3>6. 扩回闲置空间</h3>
-            <pre><code>cryptsetup open /dev/nvme0n1p2 root
+<h3>5. 缩分区（二选一）</h3>
+<p><strong>方式 A：<code>fdisk</code>（推荐，util-linux ≥ 2.36 自带 <code>resize</code>）</strong></p>
+<pre><code>fdisk /dev/nvme0n1
+# p        先记下分区 2 的起始扇区
+# resize   选分区 2，输入新大小 850G
+# p        再看一遍：起始扇区没变、新大小正确
+# w        确认无误后再写盘</code></pre>
+<p><strong>方式 B：<code>parted</code> 一行命令</strong></p>
+<pre><code>parted /dev/nvme0n1 resizepart 2 850GiB</code></pre>
+<blockquote><p><strong>注意</strong>：<code>parted resizepart</code> 的第三个参数是<strong>结束位置（从磁盘起点算起）</strong>，而不是分区本身的大小。如果前面有 EFI 等其他分区，实际分出来的大小会减去前面的偏移（好在例子里留了 5 GiB 缓冲，仍需自己算准）。更稳妥的还是用 <code>fdisk</code> 按大小改，写盘前多核对一遍。</p></blockquote>
+<h3>6. 把余量扩回来</h3>
+<pre><code>cryptsetup open /dev/nvme0n1p2 root
 mount /dev/mapper/root /mnt/root
 btrfs filesystem resize max /mnt/root
 umount /mnt/root
 cryptsetup close root</code></pre>
-            <p><code>resize max</code> 把第 3 步留的 5G 余量收回来，btrfs 重新填满 mapper。</p>
-
-            <h2 id="verify">验证</h2>
-            <pre><code>lsblk -f /dev/nvme0n1</code></pre>
-            <ul>
-              <li>分区大小是目标值，后面多出一块未分配空间——那就是腾出来的</li>
-              <li>重启进原系统，LUKS 密码照常解锁、能正常登录，说明起始扇区和 LUKS 头没被动过</li>
-              <li>UUID 没变，<code>/etc/crypttab</code> 和 <code>/etc/fstab</code> 不用改</li>
-            </ul>
-            <p>腾出来的空间之后装另一个系统或者新建分区都行。整个过程真正危险的只有第 5 步写分区表那一下，前面每一步都是在为它做准备。</p>
-
+<p><code>resize max</code> 会把第 3 步预留的几 GiB 空间收回，让 btrfs 重新填满解密后的 mapper。</p>
+<h2 id="s4">验证</h2>
+<pre><code>lsblk -f /dev/nvme0n1</code></pre>
+<ul>
+<li>分区大小符合预期，后面多出一块未分配空间——那就是刚腾出来的。</li>
+<li>拔掉 U 盘重启回原系统：LUKS 密码照常解锁、桌面正常进入，说明起始扇区和 LUKS 头毫发无损。</li>
+<li>分区 UUID 没有变化，<code>/etc/crypttab</code> 和 <code>/etc/fstab</code> 都不用动。</li>
+</ul>
+<p>腾出来的空间拿去装第二个系统或者新建数据分区。</p>
             <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--border-subtle)">
               <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
               <div class="hero-btn-row" style="margin-top:14px">
@@ -260,11 +221,10 @@ cryptsetup close root</code></pre>
           <aside class="article-toc" aria-label="文章目录">
             <p class="outline-title"><span data-zh>目录</span><span data-en>Contents</span></p>
             <ul class="toc-list">
-              <li><a href="#structure"><span data-zh>结构</span><span data-en>Structure</span></a></li>
-              <li><a href="#principles"><span data-zh>原则</span><span data-en>Principles</span></a></li>
-              <li><a href="#steps"><span data-zh>操作</span><span data-en>Steps</span></a></li>
-              <li><a href="#before"><span data-zh>注意事项</span><span data-en>Before you start</span></a></li>
-              <li><a href="#verify"><span data-zh>验证</span><span data-en>Verify</span></a></li>
+              <li><a href="#s1">搞清文件系统-加密层-分区三层结构</a></li>
+              <li><a href="#s2">动手前的注意事项</a></li>
+              <li><a href="#s3">实际操作</a></li>
+              <li><a href="#s4">验证</a></li>
             </ul>
           </aside>
         </div>
@@ -282,6 +242,6 @@ cryptsetup close root</code></pre>
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261224p"></script>
+  <script src="script.js?v=20261225a"></script>
 </body>
 </html>
