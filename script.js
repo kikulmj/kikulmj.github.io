@@ -403,3 +403,37 @@
     onScroll();
   }
 })();
+
+// TOC drawer: edge handle click + long-press right edge
+(function () {
+  var toc = document.querySelector('.article-toc');
+  if (!toc) return;
+  var handle = document.createElement('button');
+  handle.className = 'toc-handle';
+  handle.type = 'button';
+  handle.textContent = '目录';
+  handle.setAttribute('aria-label', '打开或关闭目录');
+  document.body.appendChild(handle);
+  handle.addEventListener('click', function () {
+    document.body.classList.toggle('toc-open');
+  });
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a')) document.body.classList.remove('toc-open');
+  });
+  var timer = null;
+  document.addEventListener('touchstart', function (e) {
+    var x = e.touches[0].clientX;
+    if (x > window.innerWidth - 28) {
+      timer = setTimeout(function () { document.body.classList.add('toc-open'); }, 450);
+    }
+  }, { passive: true });
+  ['touchend', 'touchmove'].forEach(function (ev) {
+    document.addEventListener(ev, function () { clearTimeout(timer); }, { passive: true });
+  });
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('toc-open') &&
+        !e.target.closest('.article-toc') && !e.target.closest('.toc-handle')) {
+      document.body.classList.remove('toc-open');
+    }
+  });
+})();
