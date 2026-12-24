@@ -2709,3 +2709,31 @@ html { font-size: 15px; }
   }
   .tab-item.is-active::after { left: 50%; right: auto; width: 28px; transform: translateX(-50%); }
 }
+
+/* About: compact rows */
+.about-hero { padding-bottom: 8px; }
+.about-block { max-width: 720px; margin: 28px 0 0; }
+.about-block h2 {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.about-rows { list-style: none; margin: 0; padding: 0; }
+.about-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.about-rows li:first-child { border-top: 1px solid var(--border-subtle); }
+.about-name { font-weight: 600; }
+.about-rank { color: var(--terra); font-weight: 600; white-space: nowrap; }
+.about-block .stack-pills { margin-top: 10px; }
+.about-links { margin: 16px 0 0; }
+.about-links a { font-weight: 600; }

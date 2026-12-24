@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/about.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224f">
+  <link rel="stylesheet" href="styles.css?v=20261224g">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -135,106 +135,57 @@
       </header>
 
       <main id="main" class="workspace">
-        <section class="page-hero">
-          <span class="badge badge-neutral"><span data-zh>关于我</span><span data-en>About</span></span>
+        <section class="page-hero about-hero">
           <h1><span data-zh>我是 Kiku。</span><span data-en>I’m Kiku.</span></h1>
           <p>
-            <span data-zh>中南民族大学数据科学在读，坐标武汉。</span>
-            <span data-en>Data science student in Wuhan.</span>
+            <span data-zh>中南民族大学数据科学在读，坐标武汉。这个站放开源小项目，记避坑笔记。</span>
+            <span data-en>Data science student in Wuhan. Small open-source projects and honest notes.</span>
           </p>
         </section>
 
-        <section class="about-grid" aria-label="基本介绍与信息">
-          <div class="surface-panel">
-            <p class="lead-copy">
-              <span data-zh>随兴趣走走停停的体验者。</span>
-              <span data-en>I explore wherever curiosity leads.</span>
-            </p>
-            <p>
-              <span data-zh>这个站只做两件事：放开源小项目，记避坑笔记。深夜折腾桌面配置、插件和奇怪报错，是常态。</span>
-              <span data-en>This site does two things: small open-source projects, and honest notes. Late nights with configs, plugins, and odd errors included.</span>
-            </p>
-            <div class="about-links-row">
-              <a class="btn-primary" href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
-            </div>
-          </div>
-
-          <dl class="fact-grid">
-            <div class="fact-tile">
-              <dt><span data-zh>坐标</span><span data-en>Base</span></dt>
-              <dd><span data-zh>武汉 · 中国</span><span data-en>Wuhan, China</span></dd>
-            </div>
-            <div class="fact-tile">
-              <dt><span data-zh>院校</span><span data-en>University</span></dt>
-              <dd><span data-zh>中南民族大学</span><span data-en>SCMU</span></dd>
-            </div>
-            <div class="fact-tile">
-              <dt><span data-zh>专业</span><span data-en>Major</span></dt>
-              <dd><span data-zh>数据科学</span><span data-en>Data Science</span></dd>
-            </div>
-            <div class="fact-tile">
-              <dt><span data-zh>方式</span><span data-en>Method</span></dt>
-              <dd><span data-zh>动手、踩坑、写下来</span><span data-en>Build, break, write</span></dd>
-            </div>
-          </dl>
+        <section class="about-block" aria-labelledby="interests-title">
+          <h2 id="interests-title"><span data-zh>兴趣</span><span data-en>Interests</span></h2>
+          <ul class="about-rows">
+            <li>
+              <span class="about-name"><span data-zh>异人之下</span><span data-en>Yi Ren Zhi Xia</span></span>
+              <span class="about-rank"><span data-zh>百川</span><span data-en>Baichuan</span></span>
+            </li>
+            <li>
+              <span class="about-name"><span data-zh>和平精英</span><span data-en>Game for Peace</span></span>
+              <span class="about-rank"><span data-zh>王牌</span><span data-en>Ace</span></span>
+            </li>
+            <li>
+              <span class="about-name">Linux / Omarchy</span>
+              <span class="about-rank"><span data-zh>深夜折腾</span><span data-en>Late nights</span></span>
+            </li>
+          </ul>
         </section>
 
-        <section class="content-section" aria-labelledby="stack-title">
-          <div class="section-header">
-            <div>
-              <h2 id="stack-title"><span data-zh>常用工具</span><span data-en>Tools</span></h2>
-            </div>
-          </div>
+        <section class="about-block" aria-labelledby="stack-title">
+          <h2 id="stack-title"><span data-zh>常用工具</span><span data-en>Tools</span></h2>
           <ul class="stack-pills">
             <li>Python</li>
             <li>TypeScript</li>
             <li>Jupyter / Pandas</li>
             <li>Linux / Omarchy</li>
-            <li>WSL &amp; Shell</li>
             <li>Git / GitHub</li>
             <li>AI Agents</li>
-            <li>HTML / CSS / JS</li>
           </ul>
         </section>
 
-        <section class="content-section" id="now" aria-labelledby="now-title">
-          <div class="section-header">
-            <div>
-              <h2 id="now-title"><span data-zh>最近在忙</span><span data-en>Now</span></h2>
-            </div>
-          </div>
-          <ol class="now-list">
-            <li class="now-item">
-              <div class="now-item-left">
-                <span class="now-dot" aria-hidden="true"></span>
-                <p>
-                  <span data-zh>网站改版，博客发了两篇。</span>
-                  <span data-en>Site redesign; two posts published.</span>
-                </p>
-              </div>
-              <time datetime="2026-12">2026.12</time>
+        <section class="about-block" aria-labelledby="now-title">
+          <h2 id="now-title">Now</h2>
+          <ul class="about-rows">
+            <li>
+              <span class="about-name"><span data-zh>在学</span><span data-en>Learning</span></span>
+              <span class="about-rank"><span data-zh>C 指针 → Linux 内核与驱动</span><span data-en>C pointers → Linux kernel</span></span>
             </li>
-            <li class="now-item">
-              <div class="now-item-left">
-                <span class="now-dot" aria-hidden="true"></span>
-                <p>
-                  <span data-zh>打磨 <code>dler</code> 与 <code>dsh-jupyter</code>。</span>
-                  <span data-en>Polishing <code>dler</code> and <code>dsh-jupyter</code>.</span>
-                </p>
-              </div>
-              <time datetime="2026-11">2026.11</time>
+            <li>
+              <span class="about-name"><span data-zh>在找</span><span data-en>Looking for</span></span>
+              <span class="about-rank"><span data-zh>远程实习</span><span data-en>Remote internship</span></span>
             </li>
-            <li class="now-item">
-              <div class="now-item-left">
-                <span class="now-dot" aria-hidden="true"></span>
-                <p>
-                  <span data-zh>整理 Linux 配置与避坑记录。</span>
-                  <span data-en>Collecting Linux settings and traps.</span>
-                </p>
-              </div>
-              <time datetime="2026-11">2026.11</time>
-            </li>
-          </ol>
+          </ul>
+          <p class="about-links"><a href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a></p>
         </section>
       </main>
 
@@ -250,6 +201,6 @@
       <a class="tab-item" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item is-active" href="about.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261224f"></script>
+  <script src="script.js?v=20261224g"></script>
 </body>
 </html>
