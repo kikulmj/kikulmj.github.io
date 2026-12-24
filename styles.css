@@ -2557,3 +2557,15 @@ html[data-theme="dark"] .home-brand-mark { color: var(--terra); }
   .tab-bar { background: color-mix(in srgb, var(--bg) 90%, transparent); }
 }
 
+/* Mobile: one navigation only — bottom tab bar.
+   Sidebar drawer and hamburger are removed on small screens;
+   language/theme move into the topbar. */
+.topbar-tool { display: none; }
+.topbar-mark { display: none; }
+@media (max-width: 780px) {
+  .sidebar, .sidebar-backdrop { display: none !important; }
+  .main-area, body.sidebar-collapsed .main-area { margin-left: 0; }
+  .topbar-tool { display: inline-flex; width: 38px; height: 38px; }
+  .topbar-mark { display: block; width: 32px; height: 25px; }
+  .topbar-right { gap: 2px; }
+}
