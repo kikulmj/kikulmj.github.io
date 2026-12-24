@@ -1,27 +1,26 @@
-# Kiku · Night Flight Notes
+# Kiku
 
-Kiku 的个人网站，包含「关于」「开源作品」「博客」三个页面，并支持中英文和深浅色切换。
+Kiku 的个人网站（Google Gemini 网页风格，克制版），纯静态 HTML / CSS / JS，适配 GitHub Pages 直接部署。
+
+## 页面结构
+
+- `index.html`：首页（站内实时搜索栏、最新文章入口、精选开源作品、关于页入口）。
+- `works.html`：开源作品列表（`dler`、`dsh-jupyter`、`hohhot-temp-data-analysis`）。
+- `blog.html`：博客列表页，支持分类筛选。
+- `blog-vibecoding.html`：第一篇博客《关于 vibecoding 的一些经历和看法》（整理自 6 页原创 PDF 手稿，含阅读进度条、目录高亮与 13 份延伸学习资源）。
+- `about.html`：独立的「关于」页（个人简介、基本信息、常用工具与方向、`最近在忙` 时间线）。
+- `styles.css`：浅色/深色主题变量、可折叠侧边栏、搜索栏与响应式布局。
+- `script.js`：中英文切换、深浅色切换、侧边栏折叠、武汉实时时间、本地实时搜索（支持 `/` 聚焦、`Esc` 清空）与阅读进度。
+- `favicon.svg`：四芒星渐变站点图标。
 
 ## 本地预览
 
 ```bash
-python3 -m http.server 8000
+/usr/bin/python3 -m http.server 8000
 ```
 
 然后访问 `http://localhost:8000`。
 
-## 编辑内容
-
-- `index.html`：首页和「关于」内容。
-- `works.html`：开源作品列表。
-- `blog.html`：博客主题与空状态。
-- `styles.css`：颜色、字体、布局和动效。
-- `script.js`：中英文、主题和本地时间切换。
-
-中英文内容分别位于 `data-zh` 与 `data-en` 元素中。新增内容时两边各写一份即可。
-
 ## GitHub Pages
 
-仓库名使用 `kikulmj.github.io`，将默认分支的根目录设为 GitHub Pages 来源。发布地址为：
-
-<https://kikulmj.github.io/>
+发布地址：<https://kikulmj.github.io/>
