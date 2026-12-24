@@ -2971,3 +2971,11 @@ html[data-theme="dark"] .article-toc {
 .post-excerpt { margin: 0 0 4px; }
 .featured-post-card .btn-primary { margin-top: 2px; }
 .post-meta-row { margin-bottom: 2px; }
+
+/* Card gaps must read as gaps */
+.featured-post-card, .work-detail-card {
+  margin-bottom: 18px !important;
+  box-shadow: 0 4px 14px rgba(60,50,30,0.07);
+}
+html[data-theme="dark"] .featured-post-card,
+html[data-theme="dark"] .work-detail-card { box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
