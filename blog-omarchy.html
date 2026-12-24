@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omarchy 多设备折腾记录 · Kiku</title>
+  <meta name="description" content="Omarchy 多设备折腾记录：Caddy 媒体库、平板手写副屏、scrcpy 控手机、Tailscale 跨网段。">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Omarchy 多设备折腾记录">
+  <meta property="og:description" content="先缩文件系统，再缩分区，最后扩回：Omarchy 多设备折腾记录的安全顺序、命令与注意事项。">
+  <meta property="og:url" content="https://kikulmj.github.io/blog-luks-btrfs.html">
+  <meta property="og:image" content="https://kikulmj.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kikulmj.github.io/blog-luks-btrfs.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261224h">
+  <script>
+    try {
+      const theme = localStorage.getItem("kiku-theme");
+      const lang = localStorage.getItem("kiku-lang");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+      if (lang === "en" || lang === "zh") {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      }
+    } catch {}
+  </script>
+</head>
+<body data-title-zh="Omarchy 多设备折腾记录 · Kiku" data-title-en="Shrinking a LUKS + btrfs partition · Kiku">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">
+    <span data-zh>跳到正文</span><span data-en>Skip to content</span>
+  </a>
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="侧边导航">
+      <div class="sidebar-top">
+        <button class="icon-btn sidebar-collapse-btn js-sidebar-collapse" type="button" aria-label="折叠或展开侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="brand-link" href="blog.html" aria-label="Kiku 博客">
+          <svg class="brand-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none">
+            <path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+            <circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/>
+            <path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+            <rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/>
+          </svg>
+          <span class="label-text">Kiku</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="主导航">
+        <a class="nav-item" href="works.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>
+          <span class="label-text"><span data-zh>开源作品</span><span data-en>Works</span></span>
+        </a>
+        <a class="nav-item is-active" href="blog.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg>
+          <span class="label-text"><span data-zh>博客</span><span data-en>Blog</span></span>
+        </a>
+        <a class="nav-item" href="about.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg>
+          <span class="label-text"><span data-zh>关于</span><span data-en>About</span></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-recent">
+        <p class="sidebar-section-label"><span data-zh>近期记录</span><span data-en>Recent</span></p>
+        <a class="recent-item is-active" href="blog-luks-btrfs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 5.2L19 10l-5.5 1.8L12 17l-1.5-5.2L5 10l5.5-1.8L12 3Z"/></svg>
+          <span><span data-zh>关于 vibecoding 的经历和看法</span><span data-en>Notes on vibecoding</span></span>
+        </a>
+        <a class="recent-item" href="blog-omarchy.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          </svg>
+          <span><span data-zh>Omarchy 多设备折腾记录</span><span data-en>Omarchy multi-device setup</span></span>
+        </a>
+        <a class="recent-item" href="blog-luks-btrfs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          </svg>
+          <span><span data-zh>Omarchy 多设备折腾记录</span><span data-en>Shrink LUKS + btrfs</span></span>
+        </a>
+        <a class="recent-item" href="works.html#dsh-jupyter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M14 4l-4 16"/></svg>
+          <span>dsh-jupyter</span>
+        </a>
+        <a class="recent-item" href="works.html#dler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+          <span>dler · yt-dlp TUI</span>
+        </a>
+        <a class="recent-item" href="works.html#hohhot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 15v-4M12 15V7M17 15v-6"/></svg>
+          <span><span data-zh>呼和浩特气温数据分析</span><span data-en>Hohhot temp analysis</span></span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-tool js-lang-toggle" type="button" aria-label="Switch to English">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+          <span class="label-text"><span data-zh>English</span><span data-en>切换中文</span></span>
+        </button>
+        <button class="sidebar-tool js-theme-toggle" type="button" aria-label="切换深浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="label-text"><span data-zh>深色主题</span><span data-en>Light theme</span></span>
+        </button>
+        <a class="sidebar-tool" href="https://github.com/kikulmj" target="_blank" rel="me noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <span class="label-text">GitHub ↗</span>
+        </a>
+        <div class="sidebar-location">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-clock>Wuhan · --:--</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="topbar-brand" href="blog.html">
+            <svg class="brand-mark topbar-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none"><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
+            <span class="topbar-title">Kiku</span>
+            <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>第一篇博客</span><span data-en>Post #1</span></span>
+          </a>
+        </div>
+        <div class="topbar-right">
+          <button class="top-pill-btn js-copy-link" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/><path d="M14 11a5 5 0 0 0-7.5-.5L4 13a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+            <span data-zh>复制链接</span><span data-en>Copy link</span>
+          </button>
+          <button class="icon-btn topbar-tool js-lang-toggle" type="button" aria-label="Switch language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>
+          </button>
+          <button class="icon-btn topbar-tool js-theme-toggle" type="button" aria-label="切换深浅色">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a class="site-icon-link" href="about.html" aria-label="关于 Kiku"><svg class="site-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f0eee6"/><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2" fill="#141413"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg></a>
+        </div>
+      </header>
+
+      <main id="main" class="workspace workspace-wide">
+        <a class="article-back" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
+
+        <div class="article-layout">
+          <article class="prose">
+            <header class="article-header">
+              <div class="post-meta-row" style="margin-bottom:0">
+                <span class="badge badge-green">SYSTEMS · <span data-zh>玩机与避坑</span><span data-en>Systems</span></span>
+                <span class="badge badge-neutral"><span data-zh>第 3 篇</span><span data-en>Post #3</span></span>
+              </div>
+              <h1>Omarchy 多设备折腾记录</h1>
+              <p class="article-subtitle">媒体库、平板副屏、scrcpy 与 Tailscale。不买云盘订阅，也不折腾路由器端口转发，一台 Linux 电脑串起手机和平板。</p>
+              <div class="article-meta-bar">
+                <span>Kiku</span>
+                <span>2026.12.24</span>
+                <span><span data-zh>约 7 分钟阅读</span><span data-en>~7 min read</span></span>
+                <span>Omarchy · Caddy · Sunshine · scrcpy · Tailscale</span>
+              </div>
+            </header>
+<p># 我的 Omarchy 多设备折腾记录：媒体库、平板副屏、scrcpy 与 Tailscale</p>
+<blockquote><p>不买云盘订阅，也不折腾路由器端口转发。一台 Linux 电脑做中心，串起手机和平板的全部日常需求。</p></blockquote>
+<p>手里同时有电脑、手机和平板之后，需求其实很朴素：</p>
+<ol>
+<li><strong>电脑当媒体库服务器</strong>：音视频都躺在电脑里，手机直接看、直接听，不想来回拷文件。</li>
+<li><strong>平板当手写拓展屏</strong>：看文档或听课时，把平板变成电脑的另一块屏幕，能直接用笔写画。</li>
+<li><strong>电脑上顺手操作手机</strong>：写代码时不用一直低头拿手机，熄屏投到桌面用键盘打字。</li>
+<li><strong>离开局域网也能连上</strong>：校园网、访客 Wi-Fi 经常开 AP 隔离，出门只有流量时，还得能安全连回电脑。</li>
+</ol>
+<p>下面是我现在在 <strong>Omarchy（Arch + Hyprland Lua 配置）</strong> 上稳定跑着的一套方案。所有路径、IP 和域名都换成了占位符，方便你自己照着改。</p>
+<h2 id="prereqs">先说清前提</h2>
+<ul>
+<li>电脑是 Omarchy（Arch + Hyprland），其他 Arch 系发行版改改包名也能用；非 Hyprland 的虚拟屏部分要换方案</li>
+<li>手机是 Android（红米），平板支持 Moonlight；scrcpy 那节只对 Android 有效</li>
+<li>媒体库没有登录鉴权，整套东西只跑在可信局域网和自己的 Tailnet 里，不映射公网</li>
+<li>文中 <code>&lt;USER&gt;</code>、<code>&lt;HOSTNAME&gt;</code>、局域网 IP 都是占位符，照着换成自己的</li>
+</ul>
+<h2 id="overview">整体怎么串起来的</h2>
+<p>先配好基础工具和系统服务：</p>
+<pre><code>sudo pacman -S caddy sunshine scrcpy android-tools tailscale jq ufw avahi
+sudo systemctl enable --now ufw.service avahi-daemon.service tailscaled.service</code></pre>
+<p>分工很简单：</p>
+<ul>
+<li><strong>Caddy</strong>（<code>8080</code>）在局域网里托管媒体目录和单文件网页播放器（<code>caddy_phone</code> / Lumen 映室）。</li>
+<li><strong>Hyprland 虚拟显示器 + Sunshine</strong> 只把一块独立的 <code>HEADLESS</code> 副屏推流给平板的 <strong>Moonlight</strong>，并且静音。</li>
+<li><strong><code>scrcpy</code></strong> 通过 USB 在电脑桌面控手机。</li>
+<li><strong>Tailscale + <code>tailscale serve</code></strong> 负责跨网段打通一切，只对自己的 Tailnet 开放，不碰公网。</li>
+</ul>
+<pre><code>手机（浏览器 / App） ── 局域网 :8080 / Tailnet HTTPS ──▶ Caddy (Lumen 媒体库)
+手机（USB / ADB）    ── scrcpy -S --keyboard=uhid     ──▶ 桌面直接控手机
+平板（Moonlight）    ── LAN / USB 网络共享            ──▶ Sunshine ◀── HEADLESS-3 虚拟屏
+手机 / 平板          ── Taildrop                      ──▶ ~/Downloads/</code></pre>
+<h2 id="media">一、媒体库服务器：Caddy + <code>caddy_phone</code></h2>
+<p>我不想为了做媒体库把散落在各个目录的文件重新搬来搬去，也不想上 Jellyfin 那种重型套件。最后的解法是 <strong>Caddy + 一个单文件网页播放器 <code>index.html</code>（Lumen / 映室）</strong>：页面和音视频文件同源，手机端完全没有跨域烦恼。</p>
+<p>项目放在 <code>~/Work/caddy_phone/</code>：</p>
+<pre><code>~/Work/caddy_phone/
+├── Caddyfile                        # 路由映射
+├── index.html                       # 单文件网页播放器
+├── deploy/lumen.service             # 用户级 systemd 服务
+├── scripts/
+│   ├── install-lumen-service.sh     # 校验 + 安装服务和 CLI
+│   └── lumen                        # 管理命令（start/stop/restart/status/logs）
+└── android/                         # 可选：原生 Android WebView 包装工程</code></pre>
+<h3 id="1-caddyfile">1. 写好 <code>Caddyfile</code></h3>
+<p>最简的纯媒体服务器配置长这样：</p>
+<pre><code>:8080 {
+	bind 0.0.0.0
+
+	log {
+		format console
+	}
+
+	handle_path /video/* {
+		root * /home/&lt;USER&gt;/Videos/movies/
+		file_server browse
+	}
+
+	handle_path /music/* {
+		root * /home/&lt;USER&gt;/Music/library/
+		file_server browse
+	}
+
+	handle_path /clips/* {
+		root * /home/&lt;USER&gt;/Videos/clips/
+		file_server browse
+	}
+
+	handle {
+		root * /home/&lt;USER&gt;/Work/caddy_phone
+		header Cache-Control &quot;no-store, max-age=0&quot;
+		file_server
+	}
+}</code></pre>
+<p>三个容易漏的细节：</p>
+<ul>
+<li><code>bind 0.0.0.0</code> 确保监听所有 IPv4 网卡，别只绑回环地址。</li>
+<li><code>handle_path</code> 会自动剥掉 <code>/music</code> 前缀再去 <code>root</code> 下找文件。</li>
+<li><strong><code>file_server browse</code> 不能省</strong>——网页播放器就是靠读 Caddy 生成的目录列表来同步文件的。</li>
+</ul>
+<p>如果之后想在同一个 <code>8080</code> 端口顺便挂别的本地 Web 服务，再往里面加 <code>reverse_proxy</code> 就行，把播放器移到 <code>handle_path /lumen/*</code> 下面避开根路径冲突。</p>
+<p>别忘了在 <code>index.html</code> 里把 <code>sources</code> 和路由对齐，不然新目录配好了也不会自动出现在播放器里：</p>
+<pre><code>sources: [&quot;/music/&quot;, &quot;/video/&quot;, &quot;/clips/&quot;],</code></pre>
+<blockquote><p>不要用 <code>file://</code> 直接双击打开 <code>index.html</code>，列表和播放进度都会不正常。</p></blockquote>
+<h3 id="2-systemd">2. 挂成用户级 systemd 常驻</h3>
+<p>我希望关掉终端甚至重新登录后，媒体库依然在线。<code>deploy/lumen.service</code> 里顺手加了启动前校验：</p>
+<pre><code>[Unit]
+Description=Lumen Caddy media server
+
+[Service]
+Type=simple
+WorkingDirectory=/home/&lt;USER&gt;/Work/caddy_phone
+ExecStartPre=/usr/bin/caddy validate --config /home/&lt;USER&gt;/Work/caddy_phone/Caddyfile --adapter caddyfile
+ExecStart=/usr/bin/caddy run --config /home/&lt;USER&gt;/Work/caddy_phone/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target</code></pre>
+<p>安装到 <code>~/.config/systemd/user/</code>，再把 <code>scripts/lumen</code> 放到 <code>~/.local/bin/lumen</code>，最后开启 linger：</p>
+<pre><code>systemctl --user daemon-reload
+systemctl --user enable --now lumen.service
+loginctl enable-linger &quot;$USER&quot;</code></pre>
+<p>平时就用 <code>lumen</code>、<code>lumen restart</code>、<code>lumen status</code>、<code>lumen logs 100</code> 管它。放行防火墙端口后：</p>
+<pre><code>sudo ufw allow 8080/tcp</code></pre>
+<p>手机连同一个 Wi-Fi，打开 <code>http://&lt;电脑局域网IP&gt;:8080/</code>（或者借助 <code>avahi-daemon</code> 打开 <code>http://&lt;HOSTNAME&gt;.local:8080/</code>）就能直接播。想在通知栏和锁屏切歌的话，<code>android/</code> 目录下还放了一个 WebView 套壳工程（带前台服务、唤醒锁和 MediaSession），构建时用 <code>-PyingshiServerUrl=http://&lt;电脑局域网IP&gt;:8080/</code> 指定默认地址即可；换网络连不上时也会弹窗让你改。</p>
+<h2 id="tablet">二、平板手写拓展屏：Hyprland 虚拟屏 + Sunshine + Moonlight</h2>
+<p>市面上的商业副屏软件对 Linux Wayland 支持普遍一般，不如自己拼：<strong>Hyprland 开一块虚拟显示器（<code>HEADLESS-3</code>）→ Sunshine 只抓这一块屏并且静音 → 平板用 Moonlight 连进来。</strong> 主屏分辨率和电脑声音完全不被打扰。</p>
+<h3 id="1-monitors-lua">1. 在 <code>monitors.lua</code> 里留好虚拟屏位置</h3>
+<p>Omarchy 用 Lua 配 Hyprland。先看 <code>hyprctl monitors</code>：比如我的主屏是 <code>2880x1800</code>、<code>scale = 1.6</code>，逻辑宽度正好是 <code>2880 / 1.6 = 1800</code>。所以把虚拟屏摆在 <code>position = &quot;1800x0&quot;</code>，它就会严丝合缝贴在主屏右边。</p>
+<p>编辑 <code>~/.config/hypr/monitors.lua</code>：</p>
+<pre><code>-- 主屏（按本机实际修改）
+hl.monitor({ output = &quot;eDP-1&quot;, mode = &quot;preferred&quot;, position = &quot;auto&quot;, scale = 1.6 })
+
+-- 平板虚拟副屏（需要竖屏手写时可以加上 transform = 1）
+hl.monitor({ output = &quot;HEADLESS-3&quot;, mode = &quot;2560x1600@60&quot;, position = &quot;1800x0&quot;, scale = 1.5 })</code></pre>
+<p>要用的时候动态拉起，不用就删掉：</p>
+<pre><code>hyprctl output create headless HEADLESS-3
+# 用完收工
+hyprctl output remove HEADLESS-3</code></pre>
+<h3 id="2-sunshine-debug">2. 配 Sunshine：只采集副屏、关音频、别开 debug 日志</h3>
+<p>先给二进制授权 Wayland 采集所需的 capability：</p>
+<pre><code>sudo setcap cap_sys_admin,cap_sys_nice=p &quot;$(readlink -f &quot;$(which sunshine)&quot;)&quot;</code></pre>
+<p>然后写 <code>~/.config/sunshine/sunshine.conf</code>：</p>
+<pre><code>locale = zh
+min_log_level = 2
+output_name = HEADLESS-3
+stream_audio = disabled</code></pre>
+<p>两个小提醒：</p>
+<ul>
+<li><code>output_name</code> 末尾别带多余空格，必须和 <code>hyprctl monitors</code> 里看到的名字一致。</li>
+<li><code>min_log_level</code> <strong>保持在 <code>2</code>（info）就行</strong>。我之前排查问题设成 <code>0</code> 忘了改回来，<code>sunshine.log</code> 不知不觉就吃掉了 600 MB。</li>
+</ul>
+<p>启动 Sunshine 后在电脑浏览器打开 <code>https://localhost:47990</code> 配对平板，也可以用这句确认抓对了屏：</p>
+<pre><code>grep &quot;Selected monitor&quot; ~/.config/sunshine/sunshine.log | tail -n 5</code></pre>
+<h3 id="3-wi-fi-usb">3. 连接方式：Wi-Fi 或 USB 网络共享</h3>
+<p>走局域网 Wi-Fi 时放行 Sunshine 端口：</p>
+<pre><code>sudo ufw allow 47984:47990/tcp
+sudo ufw allow 48010/tcp
+sudo ufw allow 47998:48000/udp
+sudo ufw allow 48002/udp
+sudo ufw allow 48010/udp
+sudo ufw reload</code></pre>
+<p>如果手写特别在意延迟，插根数据线，在平板上打开 <strong>USB 网络共享</strong>。用 <code>ip -br link</code> 找到多出来的 USB 网卡名（比如 <code>enp0s20f0u5</code>），单独给它放行：</p>
+<pre><code>sudo ufw allow in on &lt;USB网卡名&gt; to any port 48010 proto tcp
+sudo ufw allow in on &lt;USB网卡名&gt; to any port 48000:48010 proto udp
+sudo ufw reload</code></pre>
+<blockquote><p>很多人会尝试用 <code>adb reverse</code> 转发 Sunshine 端口，但它对画面串流依赖的 UDP 转发支持并不稳定，实操下来远不如 USB 网络共享省心。</p></blockquote>
+<p>最后在平板 Moonlight 设置里把输入模式切到<strong>触控屏 / 直接点按（Touchscreen）</strong>，不要用模拟鼠标模式，手写笔才能指哪打哪。</p>
+<h2 id="scrcpy">三、电脑上直接控手机：<code>scrcpy</code></h2>
+<p>装完 <code>scrcpy</code> 和 <code>android-tools</code>，手机打开「开发者选项 → USB 调试」。小米 / 红米这类系统还要多开一个 <strong>「USB 调试（安全设置）」</strong>，否则只能看画面、点不动。连上线后先 <code>adb devices -l</code> 确认一下。</p>
+<p>我把常用的参数写进了 <code>~/.local/share/applications/scrcpy.desktop</code>，直接从启动器开：</p>
+<pre><code>[Desktop Entry]
+Name=scrcpy
+GenericName=Android Remote Control
+Comment=Display and control your Android device
+Exec=scrcpy -S --keyboard=uhid
+Icon=scrcpy
+Terminal=false
+Type=Application
+Categories=Utility;RemoteAccess;
+StartupNotify=false</code></pre>
+<p>关键就两个参数：</p>
+<ul>
+<li><code>-S</code>：投屏时自动<strong>熄灭手机屏幕</strong>，省电、防烧屏，也不晃眼。</li>
+<li><code>--keyboard=uhid</code>：用 UHID 模拟实体物理键盘，比默认的文本注入模式稳定得多，切中文输入法和敲快捷键都顺手。</li>
+</ul>
+<p>想更省事的话，也可以在 <code>~/.config/hypr/bindings.lua</code> 里绑个快捷键一键唤起：</p>
+<pre><code>o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;scrcpy&quot;, { launch = &quot;scrcpy -S --keyboard=uhid&quot; })</code></pre>
+<h2 id="tailscale">四、离开局域网之后：Tailscale 串起一切</h2>
+<p>前面几样在家里 Wi-Fi 很好用，但一到校园网、访客 Wi-Fi（AP 隔离）或者出门用流量，局域网 IP 就全废了。用 <strong>Tailscale</strong> 把设备拉进同一个私有网络，不用公网 IP，也不用改路由器。</p>
+<p>先登录并放行直连端口（UDP <code>41641</code> 能让两端尽量走 P2P 直连，少绕中继）：</p>
+<pre><code>sudo systemctl enable --now tailscaled.service
+sudo tailscale up
+sudo ufw allow 41641/udp comment &#x27;Tailscale direct&#x27;
+sudo ufw reload</code></pre>
+<p>去 <a href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener">Tailscale 管理后台</a> 开启 <strong>MagicDNS</strong> 和 <strong>HTTPS Certificates</strong>，然后用 <code>tailscale serve</code> 把本机服务挂出来：</p>
+<pre><code># 把 Caddy 媒体库（8080）代理到 Tailnet 内的 HTTPS 443
+tailscale serve --bg 8080
+
+# 如果手机 App 或旧书签写的是 http://，顺便把 80 端口也转过去
+tailscale serve --bg --http=80 8080
+
+# 可选：其他本地 Web 服务（如 5174）挂到独立 HTTPS 端口
+tailscale serve --bg --https=8443 5174</code></pre>
+<p><code>tailscale serve</code> 默认是 <strong><code>tailnet only</code></strong>，只有登录同一账号的设备能访问，不会暴露到公网。之后在任何地方打开 <code>https://&lt;HOSTNAME&gt;.&lt;TAILNET&gt;.ts.net/</code> 就能进媒体库。</p>
+<p>Omarchy 本身还顺手带了个挺贴心的服务 <code>omarchy-tailscale-receive.service</code>：手机通过 Taildrop 分享文件给电脑时，会自动存进 <code>~/Downloads/</code>，几乎不用自己再配传文件工具。平时排查主要就看这四条：</p>
+<pre><code>tailscale status
+tailscale serve status
+tailscale netcheck
+tailscale serve reset   # 配乱了就重置重来</code></pre>
+<h2 id="debug">排查速查</h2>
+<p>出问题先按这个顺序看，基本不用翻日志大海捞针：</p>
+<ul>
+<li><strong>媒体库打不开</strong>：<code>lumen status</code> 看服务活没活 → 手机和电脑是不是同一 Wi-Fi → <code>sudo ufw status</code> 看 8080 放行没</li>
+<li><strong>平板连不上 Sunshine</strong>：<code>hyprctl monitors</code> 确认 <code>HEADLESS-3</code> 在 → <code>grep &quot;Selected monitor&quot; ~/.config/sunshine/sunshine.log</code> 看抓的屏对不对 → Moonlight 里填的是不是电脑当前 IP</li>
+<li><strong>scrcpy 只能看不能点</strong>：小米/红米没开「USB 调试（安全设置）」，或者换根只能充电的线</li>
+<li><strong>出门连不上</strong>：<code>tailscale status</code> 看两端在不在线 → <code>tailscale serve status</code> 看代理还在不在 → 还不行就 <code>tailscale netcheck</code> 看是不是被网络挡了直连</li>
+</ul>
+<h2 id="pitfalls">最后几个容易踩的坑</h2>
+<ul>
+<li><strong>别敲 <code>ufw reset</code></strong>：会把 LocalSend、容器网络、Sunshine 这些放行规则一口气全清空。</li>
+<li><strong>媒体库没有登录鉴权</strong>：只在可信局域网和 Tailnet 里开，别直接映射到公网。</li>
+<li><strong>改端口记得改全</strong>：要是 <code>:8080</code> 被占用了，除了 <code>Caddyfile</code>，<code>scripts/lumen</code>、<code>~/.local/bin/lumen</code> 里的 <code>HEALTH_URL</code> 和 <code>tailscale serve</code> 也要跟着改。</li>
+<li><strong>本机能开、手机打不开</strong>：先确认手机填的是电脑当前局域网 IP 而不是 <code>127.0.0.1</code> 或旧网络留下的 IP；再看 <code>journalctl -k --since &quot;10 minutes ago&quot; | grep &#x27;DPT=8080&#x27;</code> 是不是被防火墙拦了。</li>
+</ul>
+<p>折腾下来其实没用什么花哨的组件，基本都是单点很稳的小工具拼在一起。搭好一次之后，平时几乎感受不到它们的存在——对我来说，好用的配置大概就是这样。</p>
+            <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--border-subtle)">
+              <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
+              <div class="hero-btn-row" style="margin-top:14px">
+                <button class="btn-tonal js-copy-link" type="button"><span data-zh>复制文章链接</span><span data-en>Copy link</span></button>
+                <a class="btn-primary" href="blog-luks-btrfs.html"><span data-zh>上一篇：缩小 LUKS + btrfs 分区 →</span><span data-en>Previous: shrinking LUKS + btrfs →</span></a>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-toc" aria-label="文章目录">
+            <p class="outline-title"><span data-zh>目录</span><span data-en>Contents</span></p>
+            <ul class="toc-list">
+              <li><a href="#prereqs"><span data-zh>前提</span><span data-en>Prereqs</span></a></li>
+              <li><a href="#media"><span data-zh>媒体库</span><span data-en>Media</span></a></li>
+              <li><a href="#tablet"><span data-zh>平板副屏</span><span data-en>Tablet</span></a></li>
+              <li><a href="#scrcpy"><span data-zh>scrcpy</span><span data-en>scrcpy</span></a></li>
+              <li><a href="#tailscale"><span data-zh>Tailscale</span><span data-en>Tailscale</span></a></li>
+              <li><a href="#debug"><span data-zh>排查速查</span><span data-en>Debug</span></a></li>
+            </ul>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="site-footer footer-wide">
+        <p><span>© <span data-year>2026</span> Kiku</span> · <span data-zh>保持好奇，偶尔重启。</span><span data-en>Stay curious. Reboot occasionally.</span></p>
+        <nav><a href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a></nav>
+      </footer>
+    </div>
+  </div>
+    <!-- Mobile bottom tab bar -->
+    <nav class="tab-bar" aria-label="移动端导航">
+      <a class="tab-item" href="works.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg><span><span data-zh>作品</span><span data-en>Works</span></span></a>
+      <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
+      <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
+    </nav>
+  <script src="script.js?v=20261224h"></script>
+</body>
+</html>

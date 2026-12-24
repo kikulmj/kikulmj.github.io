@@ -9,13 +9,13 @@
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
   <meta property="og:type" content="website">
   <meta property="og:title" content="博客随笔 · Kiku">
-  <meta property="og:description" content="先把问题写清楚，再把答案留下来。第一篇《关于 vibecoding 的一些经历和看法》已上线。">
+  <meta property="og:description" content="AI Agent、vibecoding、Linux 避坑笔记。">
   <meta property="og:url" content="https://kikulmj.github.io/blog.html">
   <meta property="og:image" content="https://kikulmj.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224g">
+  <link rel="stylesheet" href="styles.css?v=20261224h">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -68,6 +68,12 @@
 
       <div class="sidebar-recent">
         <p class="sidebar-section-label"><span data-zh>近期记录</span><span data-en>Recent</span></p>
+        <a class="recent-item" href="blog-omarchy.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          </svg>
+          <span><span data-zh>Omarchy 多设备折腾记录</span><span data-en>Omarchy multi-device setup</span></span>
+        </a>
         <a class="recent-item" href="blog-luks-btrfs.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
@@ -136,13 +142,29 @@
 
       <main id="main" class="workspace">
         <section class="page-hero">
-          <span class="badge badge-neutral">Field Notes</span>
-          <h1><span class="gradient-text" data-zh>先把问题写清楚，</span><span class="gradient-text" data-en>Make the problem clear.</span><br><span data-zh>再把答案留下来。</span><span data-en>Keep the answer.</span></h1>
-          <p>
-            <span data-zh>AI Agent、vibecoding、Linux 避坑。写下来，免得下次再踩。</span>
-            <span data-en>AI agents, vibecoding, Linux traps. Written down so I don’t step on them twice.</span>
-          </p>
+          <h1><span data-zh>博客</span><span data-en>Blog</span></h1>
+          <p><span data-zh>AI Agent、vibecoding、Linux 避坑笔记。</span><span data-en>Notes on AI agents, vibecoding, and Linux.</span></p>
         </section>
+
+        <!-- Published Post #3 -->
+        <article class="featured-post-card" data-category="systems" style="margin-bottom:16px">
+          <div>
+            <div class="post-meta-row">
+              <span class="badge badge-green">SYSTEMS · <span data-zh>玩机与避坑</span><span data-en>Systems</span></span>
+              <span>2026.12.24</span>
+              <span>·</span>
+              <span><span data-zh>约 7 分钟阅读</span><span data-en>~7 min read</span></span>
+            </div>
+            <h3><a href="blog-omarchy.html"><span data-zh>Omarchy 多设备折腾记录</span><span data-en>Omarchy multi-device setup</span></a></h3>
+            <p class="post-excerpt">
+              <span data-zh>媒体库、平板手写副屏、scrcpy 控手机、Tailscale 跨网段，一台电脑串起手机和平板。</span>
+              <span data-en>Media server, tablet second screen, scrcpy, Tailscale — one Linux box for phone and tablet.</span>
+            </p>
+            <a class="btn-primary" href="blog-omarchy.html">
+              <span data-zh>阅读全文 →</span><span data-en>Read full post →</span>
+            </a>
+          </div>
+        </article>
 
         <!-- Published Post #2 -->
         <article class="featured-post-card" data-category="systems" style="margin-bottom:16px">
@@ -198,6 +220,6 @@
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261224g"></script>
+  <script src="script.js?v=20261224h"></script>
 </body>
 </html>
