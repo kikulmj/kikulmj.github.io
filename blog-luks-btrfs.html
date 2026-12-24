@@ -143,6 +143,20 @@
           </button>
         </div>
       </header>
+      <main id="main" class="workspace">
+        <div class="article-layout">
+          <article class="prose">
+            <p style="margin:0 0 14px"><a href="blog.html">← 返回博客列表</a></p>
+            <header class="article-header">
+              <div class="post-meta-row" style="margin-bottom:0">
+                <span class="badge badge-green">SYSTEMS · 玩机与避坑</span>
+              </div>
+              <h1>缩小 LUKS + btrfs 分区</h1>
+              <p class="article-subtitle">对于单磁盘为安装双系统分区需要注意的事项</p>
+              <div class="article-meta-bar">
+                <span>Kiku</span><span>2026.12.24</span><span>约 5 分钟阅读</span>
+              </div>
+            </header>
 <p>因为我是轻薄本只有一块硬盘，我装omarchy和ubuntu双系统、重新规划磁盘时，要从现有的 Linux 分区里切一块空间出来。我是在omarchy系统里面使用fdisk进行分区的，所以这篇文章只是记录如何使用命令行进行分区。</p>
 <p>实际上我是按照“linux命令行与shell脚本编程大全”里面关于磁盘分区的的章节进行操作的，不过 <strong>LUKS 加密 + btrfs</strong> 导致我遇到了坑：物理分区里套着加密层，加密层里才是文件系统。只要外层分区大小小于内层文件系统大小就会导致操作系统启动时root分区挂载失败。</p>
 <p>我把分区缩到了 <code>850G</code>，目标设备是 <code>/dev/nvme0n1p2</code></p>
