@@ -2656,3 +2656,44 @@ html { font-size: 15px; }
   .topbar { padding: 0 16px; }
   .topbar-tool { width: 36px; height: 36px; }
 }
+
+/* Mobile nav: top text links, no bottom bar */
+@media (max-width: 780px) {
+  .tab-bar {
+    top: 56px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 4px;
+    padding: 0 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    box-shadow: none;
+    z-index: 49;
+  }
+  .tab-item {
+    flex-direction: row;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    position: relative;
+  }
+  .tab-item svg { display: none; }
+  .tab-item.is-active { background: transparent; color: var(--text); }
+  .tab-item.is-active::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--terra);
+  }
+  .workspace { padding-top: 64px; padding-bottom: 56px; }
+  .site-footer { padding-bottom: 40px; }
+}
