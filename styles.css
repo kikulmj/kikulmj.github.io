@@ -2963,3 +2963,11 @@ html[data-theme="dark"] .article-toc {
   border-color: rgba(255,255,255,0.13);
   box-shadow: 0 10px 28px rgba(0,0,0,0.35);
 }
+
+/* Glass cards: shorter + real gaps */
+.featured-post-card, .work-detail-card { padding: 12px 16px 12px 56px; margin-bottom: 14px; }
+.work-detail-card { padding-left: 16px; }
+.featured-post-card h3, .work-detail-card h3 { margin: 4px 0 2px; }
+.post-excerpt { margin: 0 0 4px; }
+.featured-post-card .btn-primary { margin-top: 2px; }
+.post-meta-row { margin-bottom: 2px; }
