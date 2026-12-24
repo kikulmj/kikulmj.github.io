@@ -2737,3 +2737,43 @@ html { font-size: 15px; }
 .about-block .stack-pills { margin-top: 10px; }
 .about-links { margin: 16px 0 0; }
 .about-links a { font-weight: 600; }
+
+/* Compact list rows instead of big cards (works + blog) */
+.page-hero { padding: 28px 0 6px; }
+.page-hero h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); margin: 0 0 6px; }
+.page-hero p { margin: 0; color: var(--text-secondary); }
+
+.featured-post-card, .work-detail-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 2px;
+  margin: 0 !important;
+  max-width: 760px;
+}
+.featured-post-card:first-of-type, .works-stack .work-detail-card:first-child {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 18px !important;
+}
+.featured-post-card h3, .work-detail-card h3 {
+  font-size: 1.08rem;
+  margin: 4px 0 4px;
+  line-height: 1.35;
+}
+.featured-post-card .post-excerpt, .work-detail-body p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+  max-width: 640px;
+}
+.featured-post-card .btn-primary { display: none; }
+.post-meta-row { font-size: 0.78rem; gap: 6px; }
+.badge { padding: 2px 8px; font-size: 0.7rem; }
+.work-detail-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.work-detail-meta { font-size: 0.8rem; color: var(--text-secondary); margin: 0; }
+.tag-row { margin: 4px 0 6px; gap: 6px; }
+.tag-row li { padding: 2px 8px; font-size: 0.75rem; }
+.card-footer-link { font-size: 0.88rem; font-weight: 600; }
+.works-stack { display: block; }
