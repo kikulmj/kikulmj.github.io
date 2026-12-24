@@ -86,6 +86,12 @@
 
       <div class="sidebar-recent">
         <p class="sidebar-section-label"><span data-zh>近期记录</span><span data-en>Recent</span></p>
+        <a class="recent-item" href="blog-luks-btrfs.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+          </svg>
+          <span><span data-zh>缩小 LUKS + btrfs 分区</span><span data-en>Shrink LUKS + btrfs</span></span>
+        </a>
         <a class="recent-item" href="blog-vibecoding.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l1.5 5.2L19 10l-5.5 1.8L12 17l-1.5-5.2L5 10l5.5-1.8L12 3Z"/>
@@ -241,18 +247,18 @@
             <a class="section-more" href="blog.html"><span data-zh>全部博客 →</span><span data-en>All posts →</span></a>
           </div>
 
-          <a class="home-latest-card" href="blog-vibecoding.html">
+          <a class="home-latest-card" href="blog-luks-btrfs.html">
             <div>
               <div class="post-meta-row" style="margin-bottom:0">
-                <span class="badge badge-blue">VIBE CODING · 随笔</span>
-                <span>2026.12</span>
+                <span class="badge badge-green">SYSTEMS · <span data-zh>玩机与避坑</span><span data-en>Systems</span></span>
+                <span>2026.12.24</span>
                 <span>·</span>
-                <span><span data-zh>约 8 分钟阅读</span><span data-en>~8 min read</span></span>
+                <span><span data-zh>约 3 分钟阅读</span><span data-en>~3 min read</span></span>
               </div>
-              <h3><span data-zh>关于 vibecoding 的一些经历和看法</span><span data-en>Experiences and thoughts on vibecoding</span></h3>
+              <h3><span data-zh>缩小 LUKS + btrfs 分区</span><span data-en>Shrinking a LUKS + btrfs partition</span></h3>
               <p>
-                <span data-zh>从工具到能力，从第一次 vibecoding 到看见模型的局限——记录 OpenClaw、dsh-jupyter、开源 issue #15 与 13 份延伸学习资源。</span>
-                <span data-en>From tools to capability, from a first vibecoding sprint to seeing model limits — plus 13 curated learning resources.</span>
+                <span data-zh>先缩文件系统，再缩分区，最后扩回。顺序对了没什么玄学，顺序反了数据就没了。</span>
+                <span data-en>Shrink the filesystem first, then the partition, then grow back. Order matters.</span>
               </p>
             </div>
             <span class="home-latest-arrow" aria-hidden="true">→</span>

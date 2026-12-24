@@ -2569,3 +2569,19 @@ html[data-theme="dark"] .home-brand-mark { color: var(--terra); }
   .topbar-mark { display: block; width: 32px; height: 25px; }
   .topbar-right { gap: 2px; }
 }
+
+/* Article code blocks & lists */
+.prose pre {
+  margin: 18px 0 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.prose pre code { background: none; padding: 0; color: var(--text); font-size: inherit; }
+.prose h3 { margin: 30px 0 10px; font-size: 1.12rem; font-weight: 600; }
+.prose ul, .prose ol { margin: 0 0 18px; padding-left: 1.4em; }
+.prose li { margin-bottom: 6px; color: color-mix(in srgb, var(--text) 92%, var(--text-secondary)); }

@@ -38,6 +38,16 @@
   // --- Client-side Site Search Index ---
   const SEARCH_INDEX = [
     {
+      titleZh: "缩小 LUKS + btrfs 分区",
+      titleEn: "Shrinking a LUKS + btrfs partition",
+      descZh: "博客 · 先缩文件系统，再缩分区，最后扩回。",
+      descEn: "Blog · Shrink filesystem first, then partition, then grow back.",
+      typeZh: "博客",
+      typeEn: "Blog",
+      href: "blog-luks-btrfs.html",
+      keywords: "luks btrfs 分区 磁盘 缩小 resize cryptsetup fdisk parted linux 系统 避坑"
+    },
+    {
       titleZh: "关于 vibecoding 的一些经历和看法",
       titleEn: "Experiences and thoughts on vibecoding",
       descZh: "第一篇博客：从工具到能力、OpenClaw、dsh-jupyter 与模型的局限。",
