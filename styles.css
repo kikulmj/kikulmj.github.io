@@ -2898,3 +2898,7 @@ body.toc-open .toc-handle { color: var(--terra); }
 .featured-post-card .btn-primary {
   border: 0; padding: 2px 0; font-size: 0.86rem; color: var(--terra);
 }
+
+/* TOC drawer: narrow */
+.article-toc { width: min(210px, 58vw); padding: 64px 18px 20px; }
+.toc-list a { font-size: 0.9rem; padding: 6px 0; }
