@@ -2697,3 +2697,15 @@ html { font-size: 15px; }
   .workspace { padding-top: 64px; padding-bottom: 56px; }
   .site-footer { padding-bottom: 40px; }
 }
+
+/* Mobile nav: centered, symmetric thirds */
+@media (max-width: 780px) {
+  .tab-bar { padding: 0; gap: 0; }
+  .tab-item {
+    flex: 1 1 0;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+  }
+  .tab-item.is-active::after { left: 50%; right: auto; width: 28px; transform: translateX(-50%); }
+}
