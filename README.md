@@ -1,6 +1,6 @@
 # Kiku
 
-Kiku 的个人网站（Google Gemini 网页风格，克制版），纯静态 HTML / CSS / JS，适配 GitHub Pages 直接部署。
+Kiku 的个人网站：象牙白底、墨黑与陶土点缀（Anthropic 式编辑排版），衬线标题、大留白；纯静态 HTML / CSS / JS，适配 GitHub Pages 直接部署。手机端为底部标签栏导航。
 
 ## 页面结构
 

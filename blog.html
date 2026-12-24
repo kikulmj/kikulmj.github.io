@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>博客随笔 · Kiku</title>
   <meta name="description" content="Kiku 的博客：vibecoding 随笔、开源制作、技术学习与玩机避坑记录。">
-  <meta name="theme-color" content="#f0f4f9">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
   <meta property="og:type" content="website">
   <meta property="og:title" content="博客随笔 · Kiku">
   <meta property="og:description" content="先把问题写清楚，再把答案留下来。第一篇《关于 vibecoding 的一些经历和看法》已上线。">
@@ -14,9 +15,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
@@ -34,7 +32,6 @@
   <a class="skip-link" href="#main">
     <span data-zh>跳到正文</span><span data-en>Skip to content</span>
   </a>
-  <div class="ambient-aura" aria-hidden="true"></div>
   <div class="sidebar-backdrop" aria-hidden="true"></div>
 
   <div class="app-shell">
@@ -126,7 +123,7 @@
           </a>
         </div>
         <div class="topbar-right">
-          <a class="avatar-ring" href="about.html" aria-label="关于 Kiku"><span class="avatar-inner">K</span></a>
+          <a class="site-icon-link" href="about.html" aria-label="关于 Kiku"><svg class="site-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f0eee6"/><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2" fill="#141413"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg></a>
         </div>
       </header>
 
@@ -233,6 +230,13 @@
       </footer>
     </div>
   </div>
+    <!-- Mobile bottom tab bar -->
+    <nav class="tab-bar" aria-label="移动端导航">
+      <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg><span><span data-zh>首页</span><span data-en>Home</span></span></a>
+      <a class="tab-item" href="works.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg><span><span data-zh>作品</span><span data-en>Works</span></span></a>
+      <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
+      <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
+    </nav>
   <script src="script.js"></script>
 </body>
 </html>
