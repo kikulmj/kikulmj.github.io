@@ -4,7 +4,7 @@ Kiku 的个人网站：象牙白底、墨黑与陶土点缀（Anthropic 式编�
 
 ## 页面结构
 
-- `index.html`：首页（站内实时搜索栏、最新文章入口、精选开源作品、关于页入口）。
+- `index.html`：重定向到博客（无独立首页）。
 - `works.html`：开源作品列表（`dler`、`dsh-jupyter`、`hohhot-temp-data-analysis`）。
 - `blog.html`：博客列表页，支持分类筛选。
 - `blog-luks-btrfs.html`：第二篇，缩小 LUKS + btrfs 分区。

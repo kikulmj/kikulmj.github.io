@@ -40,7 +40,7 @@
         <button class="icon-btn sidebar-collapse-btn js-sidebar-collapse" type="button" aria-label="折叠或展开侧边栏">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <a class="brand-link" href="index.html" aria-label="Kiku 首页">
+        <a class="brand-link" href="blog.html" aria-label="Kiku 博客">
           <svg class="brand-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none">
             <path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
             <circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/>
@@ -52,10 +52,6 @@
       </div>
 
       <nav class="sidebar-nav" aria-label="主导航">
-        <a class="nav-item" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
-          <span class="label-text"><span data-zh>首页</span><span data-en>Home</span></span>
-        </a>
         <a class="nav-item is-active" href="works.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>
           <span class="label-text"><span data-zh>开源作品</span><span data-en>Works</span></span>
@@ -120,7 +116,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <a class="topbar-brand" href="index.html">
+          <a class="topbar-brand" href="blog.html">
             <svg class="brand-mark topbar-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none"><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
             <span class="topbar-title">Kiku</span>
             <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>开源作品</span><span data-en>Works</span></span>
@@ -140,18 +136,15 @@
 
       <main id="main" class="workspace">
         <section class="page-hero">
-          <span class="badge badge-blue">Open Source · Building in public</span>
+          <span class="badge badge-neutral">Open Source</span>
           <h1><span class="gradient-text" data-zh>把想到的小东西，</span><span class="gradient-text" data-en>Small ideas,</span><br><span data-zh>真的做出来。</span><span data-en>made real.</span></h1>
           <p>
-            <span data-zh>这些项目大多从具体的麻烦开始：下载太分散、工作流不顺手、数据需要更直观的解释。代码公开，迭代也公开。</span>
-            <span data-en>Most of these start with a concrete annoyance: scattered downloads, clumsy workflows, or data that needs a clearer explanation. The code is public, and so is the iteration.</span>
+            <span data-zh>从具体的麻烦开始，代码公开。</span>
+            <span data-en>Built for concrete annoyances. Code is public.</span>
           </p>
           <div class="hero-btn-row">
             <a class="btn-primary" href="https://github.com/kikulmj" target="_blank" rel="me noopener">
               <span data-zh>在 GitHub 查看全部 ↗</span><span data-en>Explore all on GitHub ↗</span>
-            </a>
-            <a class="btn-tonal" href="blog-vibecoding.html#dsh-jupyter">
-              <span data-zh>阅读 dsh-jupyter 幕后随笔</span><span data-en>Read dsh-jupyter story</span>
             </a>
           </div>
         </section>
@@ -165,14 +158,14 @@
             </div>
             <div class="work-detail-body">
               <p>
-                <span data-zh>一个 Codex 风格的 <code>yt-dlp</code> 终端界面，为 Omarchy 的日常下载工作流准备。把常见操作收进更顺手的 TUI 和命令行入口。</span>
-                <span data-en>A Codex-inspired <code>yt-dlp</code> terminal interface built for everyday Omarchy download workflows, with a focused TUI and command-line entry points.</span>
+                <span data-zh>Codex 风格的 <code>yt-dlp</code> 终端界面，面向 Omarchy。</span>
+                <span data-en>A Codex-inspired <code>yt-dlp</code> terminal interface for Omarchy.</span>
               </p>
               <ul class="tag-row">
                 <li>Python</li><li>yt-dlp</li><li>TUI</li><li>Omarchy</li>
               </ul>
               <a class="card-footer-link" href="https://github.com/kikulmj/dler" target="_blank" rel="noopener">
-                <span data-zh>在 GitHub 查看 ↗</span><span data-en>View on GitHub ↗</span>
+                <span data-zh>GitHub ↗</span><span data-en>GitHub ↗</span>
               </a>
             </div>
           </article>
@@ -185,19 +178,9 @@
             </div>
             <div class="work-detail-body">
               <p>
-                <span data-zh>给 DeepSeek Harness Web GUI 提供的 notebook 风格工作台和本地 shell 插件——也是我第一次真正体验 vibecoding 的作品，曾经通宵一晚做出 demo 并被插件商店收录。</span>
-                <span data-en>A notebook-style workbench and local shell plugin for DeepSeek Harness Web GUI — Kiku’s very first vibecoding project, built overnight and listed in the community plugin store.</span>
+                <span data-zh>DeepSeek Harness 的 notebook 工作台插件。第一次 vibecoding，通宵做完，被插件商店收录。</span>
+                <span data-en>Notebook workbench plugin for DeepSeek Harness. First vibecoding project, built overnight.</span>
               </p>
-              <div class="lang-bar-mini" aria-label="仓库语言占比">
-                <span style="width:65%;background:#3178c6"></span>
-                <span style="width:17.7%;background:#3572a5"></span>
-                <span style="width:17.3%;background:#f1e05a"></span>
-              </div>
-              <div class="lang-legend">
-                <span><i class="lang-dot" style="background:#3178c6"></i>TypeScript 65%</span>
-                <span><i class="lang-dot" style="background:#3572a5"></i>Python 17.7%</span>
-                <span><i class="lang-dot" style="background:#f1e05a"></i>JavaScript 17.3%</span>
-              </div>
               <ul class="tag-row">
                 <li>TypeScript</li><li>Python</li><li>Jupyter</li><li>npm</li>
               </ul>
@@ -220,8 +203,8 @@
             </div>
             <div class="work-detail-body">
               <p>
-                <span data-zh>呼和浩特气温数据分析练习：从数据清洗、统计分析到可视化，把一组看起来普通的数据变成可以解释的观察。</span>
-                <span data-en>A study of Hohhot temperature data, from cleaning and statistical analysis to visualization, turning an ordinary dataset into observations that can be explained.</span>
+                <span data-zh>呼和浩特气温数据：清洗、统计、可视化。</span>
+                <span data-en>Hohhot temperature data: cleaning, statistics, visualization.</span>
               </p>
               <ul class="tag-row">
                 <li>Jupyter</li><li>Pandas</li><li>Data visualization</li>
@@ -231,20 +214,6 @@
               </a>
             </div>
           </article>
-        </section>
-
-        <section class="content-section">
-          <div class="surface-panel">
-            <span class="badge badge-amber"><span data-zh>开源小记</span><span data-en>Note</span></span>
-            <p class="lead-copy" style="margin-top:12px">
-              <span data-zh>除了上面的项目，这一年也顺手折腾过播放器双主题皮肤、给 Omarchy 安装工具提过第一个开源 issue（ArjunIngole/hop #15）。</span>
-              <span data-en>Alongside the repos above, I also tinkered with dual-theme music player skins and filed my first open-source issue (ArjunIngole/hop #15).</span>
-            </p>
-            <p>
-              <span data-zh>完整经历都写在了第一篇博客里——我越来越觉得，不要为了 vibecoding 而重复造轮子，先去看看 GitHub 上有没有足够好的开源项目。</span>
-              <span data-en>The full story lives in my first blog post — I’m increasingly convinced we shouldn’t reinvent the wheel just for the sake of vibecoding.</span>
-            </p>
-          </div>
         </section>
       </main>
 
@@ -256,7 +225,6 @@
   </div>
     <!-- Mobile bottom tab bar -->
     <nav class="tab-bar" aria-label="移动端导航">
-      <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg><span><span data-zh>首页</span><span data-en>Home</span></span></a>
       <a class="tab-item is-active" href="works.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg><span><span data-zh>作品</span><span data-en>Works</span></span></a>
       <a class="tab-item" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>

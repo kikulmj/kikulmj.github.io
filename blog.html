@@ -40,7 +40,7 @@
         <button class="icon-btn sidebar-collapse-btn js-sidebar-collapse" type="button" aria-label="折叠或展开侧边栏">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <a class="brand-link" href="index.html" aria-label="Kiku 首页">
+        <a class="brand-link" href="blog.html" aria-label="Kiku 博客">
           <svg class="brand-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none">
             <path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
             <circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/>
@@ -52,10 +52,6 @@
       </div>
 
       <nav class="sidebar-nav" aria-label="主导航">
-        <a class="nav-item" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
-          <span class="label-text"><span data-zh>首页</span><span data-en>Home</span></span>
-        </a>
         <a class="nav-item" href="works.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>
           <span class="label-text"><span data-zh>开源作品</span><span data-en>Works</span></span>
@@ -120,7 +116,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <a class="topbar-brand" href="index.html">
+          <a class="topbar-brand" href="blog.html">
             <svg class="brand-mark topbar-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none"><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
             <span class="topbar-title">Kiku</span>
             <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>博客随笔</span><span data-en>Blog</span></span>
@@ -140,22 +136,13 @@
 
       <main id="main" class="workspace">
         <section class="page-hero">
-          <span class="badge badge-purple">Field Notes · <span data-zh>现场记录</span><span data-en>Essays</span></span>
+          <span class="badge badge-neutral">Field Notes</span>
           <h1><span class="gradient-text" data-zh>先把问题写清楚，</span><span class="gradient-text" data-en>Make the problem clear.</span><br><span data-zh>再把答案留下来。</span><span data-en>Keep the answer.</span></h1>
           <p>
-            <span data-zh>这里记录那些值得多解释一句的事：AI Agent 使用经历、vibecoding 实践、开源制作现场，以及 Linux 玩机避坑。</span>
-            <span data-en>Notes on things worth one more paragraph: AI agent experiments, vibecoding practice, building in public, and surviving Linux setups.</span>
+            <span data-zh>AI Agent、vibecoding、Linux 避坑。写下来，免得下次再踩。</span>
+            <span data-en>AI agents, vibecoding, Linux traps. Written down so I don’t step on them twice.</span>
           </p>
         </section>
-
-        <!-- Topic Filter Chips -->
-        <div class="filter-bar" role="tablist" aria-label="文章分类筛选">
-          <button class="filter-chip is-active" type="button" data-filter="all"><span data-zh>全部</span><span data-en>All</span></button>
-          <button class="filter-chip" type="button" data-filter="vibecoding">Vibe Coding</button>
-          <button class="filter-chip" type="button" data-filter="systems"><span data-zh>系统与避坑</span><span data-en>Systems</span></button>
-          <button class="filter-chip" type="button" data-filter="making"><span data-zh>开源制作</span><span data-en>Making</span></button>
-          <button class="filter-chip" type="button" data-filter="learning"><span data-zh>数据学习</span><span data-en>Learning</span></button>
-        </div>
 
         <!-- Published Post #2 -->
         <article class="featured-post-card" data-category="systems" style="margin-bottom:16px">
@@ -168,35 +155,20 @@
             </div>
             <h3><a href="blog-luks-btrfs.html"><span data-zh>缩小 LUKS + btrfs 分区</span><span data-en>Shrinking a LUKS + btrfs partition</span></a></h3>
             <p class="post-excerpt">
-              <span data-zh>先缩文件系统，再缩分区，最后扩回。LUKS 头、mapper 与 btrfs 三层大小关系讲清楚，附 fdisk / parted 两种缩分区命令。</span>
-              <span data-en>Shrink the filesystem first, then the partition, then grow back — the size relationship between LUKS header, mapper, and btrfs, with fdisk/parted commands.</span>
+              <span data-zh>先缩文件系统，再缩分区，最后扩回。附 fdisk / parted 命令。</span>
+              <span data-en>Shrink the filesystem first, then the partition, then grow back.</span>
             </p>
-            <ul class="tag-row">
-              <li>LUKS</li>
-              <li>btrfs</li>
-              <li>fdisk</li>
-              <li>parted</li>
-            </ul>
             <a class="btn-primary" href="blog-luks-btrfs.html">
               <span data-zh>阅读全文 →</span><span data-en>Read full post →</span>
             </a>
           </div>
-          <aside class="featured-outline-box">
-            <p class="outline-title"><span data-zh>章节目录</span><span data-en>Chapters</span></p>
-            <ol class="outline-steps">
-              <li><span class="outline-num">1</span><span data-zh>结构</span><span data-en>Structure</span></li>
-              <li><span class="outline-num">2</span><span data-zh>原则</span><span data-en>Principles</span></li>
-              <li><span class="outline-num">3</span><span data-zh>操作</span><span data-en>Steps</span></li>
-              <li><span class="outline-num">4</span><span data-zh>注意</span><span data-en>Notes</span></li>
-            </ol>
-          </aside>
         </article>
 
         <!-- Published Post #1 -->
         <article class="featured-post-card" data-category="vibecoding making systems">
           <div>
             <div class="post-meta-row">
-              <span class="badge badge-blue"><span data-zh>置顶 · 第一篇</span><span data-en>Pinned · Post #1</span></span>
+              <span class="badge badge-neutral"><span data-zh>第一篇</span><span data-en>Post #1</span></span>
               <span class="badge badge-purple">VIBE CODING · 随笔</span>
               <span>2026.12</span>
               <span>·</span>
@@ -204,70 +176,14 @@
             </div>
             <h3><a href="blog-vibecoding.html"><span data-zh>关于 vibecoding 的一些经历和看法</span><span data-en>Experiences and thoughts on vibecoding</span></a></h3>
             <p class="post-excerpt">
-              <span data-zh>从工具到能力，从第一次 vibecoding 到看见模型的局限——一段走走停停、随兴趣而变的探索记录。包含 OpenClaw、dsh-jupyter、Omarchy issue #15 与 13 份延伸学习资源。</span>
-              <span data-en>From tools to capability, from a first vibecoding sprint to seeing model limits — featuring OpenClaw, dsh-jupyter, Omarchy issue #15, and 13 curated learning resources.</span>
+              <span data-zh>从工具到能力，从第一次 vibecoding 到看见模型的局限。附 13 份学习资源。</span>
+              <span data-en>From tools to capability, from a first vibecoding sprint to seeing model limits.</span>
             </p>
-            <ul class="tag-row">
-              <li>AI Agent</li>
-              <li>OpenClaw</li>
-              <li>Claude Code</li>
-              <li>dsh-jupyter</li>
-              <li>Benchmark Radar</li>
-            </ul>
             <a class="btn-primary" href="blog-vibecoding.html">
               <span data-zh>阅读全文 →</span><span data-en>Read full post →</span>
             </a>
           </div>
-          <aside class="featured-outline-box">
-            <p class="outline-title"><span data-zh>章节目录</span><span data-en>Chapters</span></p>
-            <ol class="outline-steps">
-              <li><span class="outline-num">1</span><span data-zh>工具不是能力</span><span data-en>Tools aren’t ability</span></li>
-              <li><span class="outline-num">2</span><span data-zh>对 AI Agent 的最初探索</span><span data-en>First steps with AI agents</span></li>
-              <li><span class="outline-num">3</span><span data-zh>dsh-jupyter 插件开发</span><span data-en>dsh-jupyter plugin</span></li>
-              <li><span class="outline-num">4</span><span data-zh>模型的局限</span><span data-en>Limits of models</span></li>
-              <li><span class="outline-num">5</span><span data-zh>延伸学习资源</span><span data-en>Learning resources</span></li>
-            </ol>
-          </aside>
         </article>
-
-        <!-- Writing Directions -->
-        <section class="content-section" aria-labelledby="topics-title">
-          <div class="section-header">
-            <div>
-              <h2 id="topics-title"><span data-zh>后续会继续写的方向</span><span data-en>Upcoming directions</span></h2>
-              <p><span data-zh>不为了填页面而写，遇到值得多说一句的问题再落笔。</span><span data-en>Writing only when a question deserves a proper explanation.</span></p>
-            </div>
-          </div>
-
-          <div class="bento-grid-3">
-            <article class="bento-card" data-category="systems">
-              <span class="badge badge-neutral">Systems</span>
-              <h3><span data-zh>玩机与避坑</span><span data-en>Computers without traps</span></h3>
-              <p>
-                <span data-zh>Linux、桌面环境、命令行工具与工作流。重点不是“我装好了”，而是下次怎样少走弯路。</span>
-                <span data-en>Linux, desktops, CLI tools, and workflows — focused on avoiding detours next time.</span>
-              </p>
-            </article>
-
-            <article class="bento-card" data-category="making">
-              <span class="badge badge-neutral">Making</span>
-              <h3><span data-zh>开源制作现场</span><span data-en>Building in the open</span></h3>
-              <p>
-                <span data-zh>从一个小需求到一个能交给别人使用的工具，记录设计取舍、实现过程和发布后的修正。</span>
-                <span data-en>From tiny annoyance to usable tool: tradeoffs, implementation, and post-release fixes.</span>
-              </p>
-            </article>
-
-            <article class="bento-card" data-category="learning">
-              <span class="badge badge-neutral">Learning</span>
-              <h3><span data-zh>数据与学习手记</span><span data-en>Data &amp; learning notes</span></h3>
-              <p>
-                <span data-zh>数据分析、Python 和不那么直线的学习过程，写给几周后的自己，也写给卡在同一步的人。</span>
-                <span data-en>Data analysis, Python, and non-linear learning — for future me and anyone stuck nearby.</span>
-              </p>
-            </article>
-          </div>
-        </section>
       </main>
 
       <footer class="site-footer">
@@ -278,7 +194,6 @@
   </div>
     <!-- Mobile bottom tab bar -->
     <nav class="tab-bar" aria-label="移动端导航">
-      <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg><span><span data-zh>首页</span><span data-en>Home</span></span></a>
       <a class="tab-item" href="works.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg><span><span data-zh>作品</span><span data-en>Works</span></span></a>
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>

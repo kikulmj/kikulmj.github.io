@@ -40,7 +40,7 @@
         <button class="icon-btn sidebar-collapse-btn js-sidebar-collapse" type="button" aria-label="折叠或展开侧边栏">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <a class="brand-link" href="index.html" aria-label="Kiku 首页">
+        <a class="brand-link" href="blog.html" aria-label="Kiku 博客">
           <svg class="brand-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none">
             <path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
             <circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/>
@@ -52,10 +52,6 @@
       </div>
 
       <nav class="sidebar-nav" aria-label="主导航">
-        <a class="nav-item" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
-          <span class="label-text"><span data-zh>首页</span><span data-en>Home</span></span>
-        </a>
         <a class="nav-item" href="works.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>
           <span class="label-text"><span data-zh>开源作品</span><span data-en>Works</span></span>
@@ -120,7 +116,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <a class="topbar-brand" href="index.html">
+          <a class="topbar-brand" href="blog.html">
             <svg class="brand-mark topbar-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none"><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
             <span class="topbar-title">Kiku</span>
             <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>关于</span><span data-en>About</span></span>
@@ -143,25 +139,23 @@
           <span class="badge badge-neutral"><span data-zh>关于我</span><span data-en>About</span></span>
           <h1><span data-zh>我是 Kiku。</span><span data-en>I’m Kiku.</span></h1>
           <p>
-            <span data-zh>中南民族大学数据科学在读，坐标武汉。喜欢把零散的念头做成能运行的小工具，也会为了一个桌面配置、插件或奇怪报错折腾到很晚。</span>
-            <span data-en>Data science student at South-Central Minzu University in Wuhan. I turn loose ideas into small working tools and spend late nights sorting out desktop configs, plugins, and odd errors.</span>
+            <span data-zh>中南民族大学数据科学在读，坐标武汉。</span>
+            <span data-en>Data science student in Wuhan.</span>
           </p>
         </section>
 
         <section class="about-grid" aria-label="基本介绍与信息">
           <div class="surface-panel">
             <p class="lead-copy">
-              <span data-zh>比起系统性地追逐每一款新工具，我更像一个随兴趣走走停停的体验者。</span>
-              <span data-en>Rather than chasing every new tool in a strict syllabus, I tend to explore wherever curiosity leads.</span>
+              <span data-zh>随兴趣走走停停的体验者。</span>
+              <span data-en>I explore wherever curiosity leads.</span>
             </p>
             <p>
-              <span data-zh>这个网站没有宏大的内容计划。它只用来做两件事：放我自己维护的开源小项目，以及记录玩 Linux、折腾 AI Agent 和做数据分析时真正有用的经验和避坑笔记。</span>
-              <span data-en>There’s no grand content strategy here. The site does two things: hosts small open-source projects I maintain, and keeps honest notes from Linux, AI agents, and data analysis.</span>
+              <span data-zh>这个站只做两件事：放开源小项目，记避坑笔记。深夜折腾桌面配置、插件和奇怪报错，是常态。</span>
+              <span data-en>This site does two things: small open-source projects, and honest notes. Late nights with configs, plugins, and odd errors included.</span>
             </p>
             <div class="about-links-row">
               <a class="btn-primary" href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
-              <a class="btn-tonal" href="works.html"><span data-zh>开源作品</span><span data-en>Works</span></a>
-              <a class="btn-tonal" href="blog.html"><span data-zh>博客</span><span data-en>Blog</span></a>
             </div>
           </div>
 
@@ -188,8 +182,7 @@
         <section class="content-section" aria-labelledby="stack-title">
           <div class="section-header">
             <div>
-              <h2 id="stack-title"><span data-zh>常用工具与方向</span><span data-en>Tools &amp; focus</span></h2>
-              <p><span data-zh>工具迭代得很快，但这些是目前最常留在终端里的东西。</span><span data-en>Tools change fast; these are the ones that stay in my terminal most often.</span></p>
+              <h2 id="stack-title"><span data-zh>常用工具</span><span data-en>Tools</span></h2>
             </div>
           </div>
           <ul class="stack-pills">
@@ -215,8 +208,8 @@
               <div class="now-item-left">
                 <span class="now-dot" aria-hidden="true"></span>
                 <p>
-                  <span data-zh>重新整理个人网站结构，发布第一篇随笔《关于 vibecoding 的一些经历和看法》。</span>
-                  <span data-en>Reorganizing this site and publishing the first essay on vibecoding.</span>
+                  <span data-zh>网站改版，博客发了两篇。</span>
+                  <span data-en>Site redesign; two posts published.</span>
                 </p>
               </div>
               <time datetime="2026-12">2026.12</time>
@@ -225,8 +218,8 @@
               <div class="now-item-left">
                 <span class="now-dot" aria-hidden="true"></span>
                 <p>
-                  <span data-zh>继续打磨两个小工具：终端下载器 <code>dler</code> 与 notebook 工作台 <code>dsh-jupyter</code>。</span>
-                  <span data-en>Polishing two small tools: <code>dler</code> and <code>dsh-jupyter</code>.</span>
+                  <span data-zh>打磨 <code>dler</code> 与 <code>dsh-jupyter</code>。</span>
+                  <span data-en>Polishing <code>dler</code> and <code>dsh-jupyter</code>.</span>
                 </p>
               </div>
               <time datetime="2026-11">2026.11</time>
@@ -235,8 +228,8 @@
               <div class="now-item-left">
                 <span class="now-dot" aria-hidden="true"></span>
                 <p>
-                  <span data-zh>整理 Linux 与桌面环境里那些“早点知道就好了”的配置与避坑记录。</span>
-                  <span data-en>Collecting the Linux and desktop settings I wish I had known sooner.</span>
+                  <span data-zh>整理 Linux 配置与避坑记录。</span>
+                  <span data-en>Collecting Linux settings and traps.</span>
                 </p>
               </div>
               <time datetime="2026-11">2026.11</time>
@@ -253,7 +246,6 @@
   </div>
     <!-- Mobile bottom tab bar -->
     <nav class="tab-bar" aria-label="移动端导航">
-      <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg><span><span data-zh>首页</span><span data-en>Home</span></span></a>
       <a class="tab-item" href="works.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l3 3-3 3M13 15h3"/></svg><span><span data-zh>作品</span><span data-en>Works</span></span></a>
       <a class="tab-item" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item is-active" href="about.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
