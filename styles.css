@@ -2893,3 +2893,8 @@ body.toc-open .toc-handle { color: var(--terra); }
   border-radius: 999px; box-shadow: none; min-height: 0;
 }
 .featured-post-card .btn-primary:hover { border-color: var(--terra); color: var(--terra); }
+
+/* Read button: text-link size */
+.featured-post-card .btn-primary {
+  border: 0; padding: 2px 0; font-size: 0.86rem; color: var(--terra);
+}
