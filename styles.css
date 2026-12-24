@@ -2777,3 +2777,23 @@ html { font-size: 15px; }
 .tag-row li { padding: 2px 8px; font-size: 0.75rem; }
 .card-footer-link { font-size: 0.88rem; font-weight: 600; }
 .works-stack { display: block; }
+
+/* Rows: shorter still */
+.page-hero { padding: 18px 0 2px; }
+.page-hero h1 { font-size: 1.55rem; }
+.page-hero p { font-size: 0.92rem; }
+.featured-post-card, .work-detail-card { padding: 10px 2px; }
+.featured-post-card:first-of-type, .works-stack .work-detail-card:first-child { margin-top: 12px !important; }
+.featured-post-card h3, .work-detail-card h3 { font-size: 1rem; margin: 2px 0; }
+.featured-post-card .post-excerpt, .work-detail-body p {
+  font-size: 0.88rem; margin: 0; line-height: 1.45;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.post-meta-row { font-size: 0.74rem; }
+.badge { display: none; }
+.work-detail-head { gap: 8px; }
+.work-detail-body { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.work-detail-body p { flex: 1 1 auto; min-width: 200px; }
+.tag-row { display: none; }
+.card-footer-link { font-size: 0.85rem; white-space: nowrap; }
+.hero-btn-row { display: flex; gap: 12px; }
