@@ -2884,3 +2884,12 @@ body.toc-open .toc-handle { color: var(--terra); }
   color: var(--terra); font-weight: 700; display: block;
   background: none; width: auto; height: auto;
 }
+
+/* Read button: small outline, not a big black pill */
+.featured-post-card .btn-primary {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 13px; font-size: 0.84rem; font-weight: 600;
+  border-radius: 999px; box-shadow: none; min-height: 0;
+}
+.featured-post-card .btn-primary:hover { border-color: var(--terra); color: var(--terra); }
