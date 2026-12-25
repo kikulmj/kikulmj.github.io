@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/about.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225u">
+  <link rel="stylesheet" href="styles.css?v=20261225v">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -213,6 +213,40 @@
               </ul>
             </section>
           </div>
+
+          <section class="about-card about-pgp-card" aria-labelledby="pgp-title">
+            <h2 id="pgp-title"><span data-zh>PGP 公钥</span><span data-en>PGP Key</span></h2>
+            <ul class="about-kv">
+              <li>
+                <span class="about-k"><span data-zh>指纹</span><span data-en>Fingerprint</span></span>
+                <span class="about-v is-mono">337F B9D5 E6D7 C120 AF96 8F2A EC04 4814 0CA2 0659</span>
+              </li>
+            </ul>
+            <div class="about-pgp-actions">
+              <button class="btn-tonal js-copy-key" type="button">
+                <span data-zh>复制公钥</span><span data-en>Copy key</span>
+              </button>
+              <a class="btn-tonal" href="public.asc" download="kiku-public.asc">
+                <span data-zh>下载 .asc</span><span data-en>Download .asc</span>
+              </a>
+            </div>
+            <details class="about-pgp-details">
+              <summary><span data-zh>查看完整公钥</span><span data-en>Show full key</span></summary>
+              <pre class="about-pgp-key" id="pgp-public-key">-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEaw1maxYJKwYBBAHaRw8BAQdA7yEno+jIi2ggPbIFNvN37l/+PDWe1iIW4Ux2
+pvauV5K0IWtpa3UgKOWvueivnSkgPDI2NTIwNzc2NTZAcXEuY29tPoiQBBMWCgA4
+FiEEM3+51ebXwSCvlo8q7ARIFAyiBlkFAmsNZmsCGwMFCwkIBwIGFQoJCAsCBBYC
+AwECHgECF4AACgkQ7ARIFAyiBlmNAQEA1d879Cgik/wBQPvenGSNLhYzcydvcNW/
+w05KlKyQyc0A/ifonwX1zOoftHsvvLvJ6bo6mX/vuh6B+FRhcLwwT/0OuDgEaw1m
+axIKKwYBBAGXVQEFAQEHQLPjdlsYJG/tA7N6/n8hvB2PbHibi1gwGaI7SyMMBxlD
+AwEIB4h4BBgWCgAgFiEEM3+51ebXwSCvlo8q7ARIFAyiBlkFAmsNZmsCGwwACgkQ
+7ARIFAyiBlldtgD8DOUPUMZUhJuMCFCHFN8dHG8u+6K5544jLU6T0zrSm0EBAPtc
+E02WoOeRloWb/RVshQMCpcbFwjI7GAh4kjI1JtQM
+=v8Fb
+-----END PGP PUBLIC KEY BLOCK-----</pre>
+            </details>
+          </section>
         </div>
       </main>
 
@@ -228,6 +262,6 @@
       <a class="tab-item" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item is-active" href="about.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261225s"></script>
+  <script src="script.js?v=20261225t"></script>
 </body>
 </html>

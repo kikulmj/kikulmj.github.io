@@ -399,6 +399,21 @@
     });
   });
 
+  document.querySelectorAll(".js-copy-key").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const isEn = root.dataset.lang === "en";
+      const keyEl = document.querySelector("#pgp-public-key");
+      const key = keyEl ? `${keyEl.textContent.trim()}\n` : "";
+      if (!key) return;
+      try {
+        await navigator.clipboard.writeText(key);
+        showToast(isEn ? "PGP key copied" : "公钥已复制");
+      } catch {
+        showToast(isEn ? "Copy failed" : "复制失败，请展开后手动复制");
+      }
+    });
+  });
+
   // --- Blog Filter Chips (blog.html) ---
   const filterChips = document.querySelectorAll("[data-filter]");
   if (filterChips.length) {
