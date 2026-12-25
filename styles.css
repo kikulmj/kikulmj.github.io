@@ -3577,3 +3577,12 @@ body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
   margin-top: 8px; font-size: 0.8rem; color: var(--text-muted);
   letter-spacing: 0.04em;
 }
+
+/* About profile: text left, Pax right */
+.about-profile-card { display: flex; gap: 20px; align-items: flex-start; }
+.about-profile-text { flex: 1; min-width: 0; }
+.about-figure { margin: 0; max-width: 150px; flex-shrink: 0; text-align: center; }
+@media (max-width: 560px) {
+  .about-figure { max-width: 110px; }
+  .about-profile-card { gap: 14px; }
+}
