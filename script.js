@@ -13,9 +13,6 @@
     document.querySelectorAll(".js-lang-toggle").forEach((btn) => {
       btn.setAttribute("aria-label", isEn ? "切换到中文" : "Switch to English");
     });
-    document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
-      btn.setAttribute("aria-label", isEn ? "Toggle color theme" : "切换深浅色");
-    });
 
     const searchInput = document.querySelector("#site-search");
     if (searchInput) {
@@ -24,6 +21,36 @@
         : "搜索博客、章节、开源作品或学习资源…";
       if (searchInput.value.trim()) renderSearchResults(searchInput.value);
     }
+
+    const tocHandle = document.querySelector(".toc-handle");
+    if (tocHandle) {
+      tocHandle.setAttribute("aria-label", isEn ? "Toggle table of contents" : "打开或关闭目录");
+    }
+
+    syncThemeUi();
+  };
+
+  const syncThemeUi = () => {
+    const isDark = root.dataset.theme === "dark";
+    const isEn = root.dataset.lang === "en";
+    const nextLabel = isDark
+      ? (isEn ? "Light mode" : "浅色主题")
+      : (isEn ? "Dark mode" : "深色主题");
+    const ariaLabel = isDark
+      ? (isEn ? "Switch to light theme" : "切换到浅色主题")
+      : (isEn ? "Switch to dark theme" : "切换到深色主题");
+
+    document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
+      btn.setAttribute("aria-label", ariaLabel);
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("title", nextLabel);
+      const label = btn.querySelector(".label-text");
+      if (label) label.textContent = nextLabel;
+    });
+
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute("content", isDark ? "#1c1b19" : "#faf9f5");
+    });
   };
 
   let storedLang = null;
@@ -34,9 +61,20 @@
   } catch {}
 
   root.dataset.theme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : "light";
+  syncThemeUi();
 
   // --- Client-side Site Search Index ---
   const SEARCH_INDEX = [
+    {
+      titleZh: "我的 Omarchy 多设备配置",
+      titleEn: "Omarchy multi-device setup",
+      descZh: "博客 · Caddy 媒体库、平板手写副屏、scrcpy 与 Tailscale。",
+      descEn: "Blog · Caddy media server, tablet second screen, scrcpy, and Tailscale.",
+      typeZh: "博客",
+      typeEn: "Blog",
+      href: "blog-omarchy.html",
+      keywords: "omarchy hyprland caddy lumen sunshine moonlight scrcpy tailscale taildrop ufw linux 多设备 副屏 媒体库"
+    },
     {
       titleZh: "缩小 LUKS + btrfs 分区",
       titleEn: "Shrinking a LUKS + btrfs partition",
@@ -64,38 +102,38 @@
       descEn: "Section · Why counting tools matters less than building transferable skills.",
       typeZh: "章节",
       typeEn: "Section",
-      href: "blog-vibecoding.html#tools-not-ability",
+      href: "blog-vibecoding.html#s1",
       keywords: "工具 能力 嘉豪 晨光 小米 得力 hermes aider mimo claude codewhale"
     },
     {
       titleZh: "对 AI Agent 的最初探索",
       titleEn: "First steps with AI agents",
-      descZh: "博客章节 · Moltbot / OpenClaw、WSL、Linux 与免费 token 体验。",
-      descEn: "Section · Moltbot/OpenClaw, WSL setup, Linux, and free token quotas.",
+      descZh: "博客章节 · OpenClaw、WSL、Linux 与免费 token 体验。",
+      descEn: "Section · OpenClaw, WSL setup, Linux, and free token quotas.",
       typeZh: "章节",
       typeEn: "Section",
-      href: "blog-vibecoding.html#first-exploration",
-      keywords: "moltbot openclaw wsl linux shell node.js longcat 小米 英伟达 qq 微信"
+      href: "blog-vibecoding.html#s2",
+      keywords: "openclaw wsl linux shell node.js longcat 小米 mimo qq 微信"
     },
     {
-      titleZh: "dsh-jupyter 插件开发——第一次 vibecoding",
-      titleEn: "Building dsh-jupyter — first vibecoding",
-      descZh: "博客章节 · 通宵做出 demo、破甲模型、不要为了 vibecoding 而造轮子。",
-      descEn: "Section · Overnight plugin build, breaking updates, and avoiding needless wheel reinvention.",
+      titleZh: "dsh-jupyter——第一次 vibecoding",
+      titleEn: "dsh-jupyter — first vibecoding",
+      descZh: "博客章节 · 通宵做出 demo、破甲模型、不要重复造轮子。",
+      descEn: "Section · Overnight plugin build and avoiding needless wheel reinvention.",
       typeZh: "章节",
       typeEn: "Section",
-      href: "blog-vibecoding.html#dsh-jupyter",
-      keywords: "dsh-jupyter colab gemini dsh-web dsh-desktop 破甲 播放器皮肤 书库书架 星河电台 npm"
+      href: "blog-vibecoding.html#s3",
+      keywords: "dsh-jupyter colab gemini dsh-web 破甲 反代"
     },
     {
       titleZh: "模型的局限",
       titleEn: "Limits of models",
-      descZh: "博客章节 · 系统盘加密、benchmark 与第一次给开源项目提 issue。",
-      descEn: "Section · Disk encryption bugs, benchmarks, and first OSS issue (hop #15).",
+      descZh: "博客章节 · 系统盘加密、上下文与 benchmark。",
+      descEn: "Section · Disk encryption bugs, context limits, and benchmarks.",
       typeZh: "章节",
       typeEn: "Section",
-      href: "blog-vibecoding.html#model-limits",
-      keywords: "模型 局限 transformer benchmark radar gpt-6.3 omarchy hop issue arjuningole 逆向 内核"
+      href: "blog-vibecoding.html#s4",
+      keywords: "模型 局限 benchmark radar 逆向"
     },
     {
       titleZh: "延伸学习资源（13 项）",
@@ -104,7 +142,7 @@
       descEn: "OpenAI Academy, Anthropic Academy, Hugging Face Learn, MCP, and more.",
       typeZh: "资源",
       typeEn: "Resources",
-      href: "blog-vibecoding.html#resources",
+      href: "blog-vibecoding.html#s5",
       keywords: "学习资源 openai anthropic hugging face deeplearning kaggle fast.ai prompt benchmark radar microsoft google ml cookbook mcp claude code docs"
     },
     {
@@ -176,9 +214,13 @@
 
     searchResults.hidden = false;
     if (!matches.length) {
-      searchResults.innerHTML = `<div class="search-empty">${
-        isEn ? `No results for “${raw.trim()}”` : `没有找到与「${raw.trim()}」相关的内容`
-      }</div>`;
+      const empty = document.createElement("div");
+      empty.className = "search-empty";
+      empty.textContent = isEn
+        ? `No results for “${raw.trim()}”`
+        : `没有找到与「${raw.trim()}」相关的内容`;
+      searchResults.innerHTML = "";
+      searchResults.appendChild(empty);
       return;
     }
 
@@ -275,6 +317,7 @@
     btn.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
+      syncThemeUi();
       try { localStorage.setItem("kiku-theme", next); } catch {}
     });
   });
@@ -404,27 +447,37 @@
   }
 })();
 
-// TOC drawer: edge handle click + long-press right edge
+// TOC drawer: edge handle click + long-press right edge + Escape close
 (function () {
   var toc = document.querySelector('.article-toc');
   if (!toc) return;
+  var isEn = document.documentElement.dataset.lang === 'en';
   var handle = document.createElement('button');
   handle.className = 'toc-handle';
   handle.type = 'button';
-  handle.textContent = '目录';
-  handle.setAttribute('aria-label', '打开或关闭目录');
+  handle.setAttribute('aria-label', isEn ? 'Toggle table of contents' : '打开或关闭目录');
+  handle.setAttribute('aria-expanded', 'false');
   document.body.appendChild(handle);
+
+  var setOpen = function (open) {
+    document.body.classList.toggle('toc-open', open);
+    handle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
   handle.addEventListener('click', function () {
-    document.body.classList.toggle('toc-open');
+    setOpen(!document.body.classList.contains('toc-open'));
   });
   toc.addEventListener('click', function (e) {
-    if (e.target.closest('a')) document.body.classList.remove('toc-open');
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('toc-open')) setOpen(false);
   });
   var timer = null;
   document.addEventListener('touchstart', function (e) {
     var x = e.touches[0].clientX;
     if (x > window.innerWidth - 28) {
-      timer = setTimeout(function () { document.body.classList.add('toc-open'); }, 450);
+      timer = setTimeout(function () { setOpen(true); }, 450);
     }
   }, { passive: true });
   ['touchend', 'touchmove'].forEach(function (ev) {
@@ -433,7 +486,20 @@
   document.addEventListener('click', function (e) {
     if (document.body.classList.contains('toc-open') &&
         !e.target.closest('.article-toc') && !e.target.closest('.toc-handle')) {
-      document.body.classList.remove('toc-open');
+      setOpen(false);
     }
   });
+})();
+
+// Works page: sync active recent sidebar item with URL hash
+(function () {
+  if (!location.pathname.endsWith('works.html')) return;
+  var syncHash = function () {
+    var h = location.hash || '#dsh-jupyter';
+    document.querySelectorAll('.sidebar-recent a[href^="#"]').forEach(function (a) {
+      a.classList.toggle('is-active', a.getAttribute('href') === h);
+    });
+  };
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
 })();

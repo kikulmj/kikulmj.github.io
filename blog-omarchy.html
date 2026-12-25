@@ -9,13 +9,13 @@
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
   <meta property="og:type" content="article">
   <meta property="og:title" content="我的 Omarchy 多设备配置">
-  <meta property="og:description" content="先缩文件系统，再缩分区，最后扩回：我的 Omarchy 多设备配置的安全顺序、命令与注意事项。">
-  <meta property="og:url" content="https://kikulmj.github.io/blog-luks-btrfs.html">
+  <meta property="og:description" content="我的 Omarchy 多设备配置：Caddy 媒体库、平板手写副屏、scrcpy 控手机与 Tailscale 跨网段。">
+  <meta property="og:url" content="https://kikulmj.github.io/blog-omarchy.html">
   <meta property="og:image" content="https://kikulmj.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://kikulmj.github.io/blog-luks-btrfs.html">
+  <link rel="canonical" href="https://kikulmj.github.io/blog-omarchy.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225p">
+  <link rel="stylesheet" href="styles.css?v=20261225u">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -28,7 +28,7 @@
     } catch {}
   </script>
 </head>
-<body data-title-zh="我的 Omarchy 多设备配置 · Kiku" data-title-en="Shrinking a LUKS + btrfs partition · Kiku">
+<body data-title-zh="我的 Omarchy 多设备配置 · Kiku" data-title-en="Omarchy multi-device setup · Kiku">
   <div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">
     <span data-zh>跳到正文</span><span data-en>Skip to content</span>
@@ -69,11 +69,7 @@
 
       <div class="sidebar-recent">
         <p class="sidebar-section-label"><span data-zh>近期记录</span><span data-en>Recent</span></p>
-        <a class="recent-item is-active" href="blog-luks-btrfs.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 5.2L19 10l-5.5 1.8L12 17l-1.5-5.2L5 10l5.5-1.8L12 3Z"/></svg>
-          <span><span data-zh>关于 vibecoding 的经历和看法</span><span data-en>Notes on vibecoding</span></span>
-        </a>
-        <a class="recent-item" href="blog-omarchy.html">
+        <a class="recent-item is-active" href="blog-omarchy.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
           </svg>
@@ -83,7 +79,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
           </svg>
-          <span><span data-zh>我的 Omarchy 多设备配置</span><span data-en>Shrink LUKS + btrfs</span></span>
+          <span><span data-zh>缩小 LUKS + btrfs 分区</span><span data-en>Shrink LUKS + btrfs</span></span>
+        </a>
+        <a class="recent-item" href="blog-vibecoding.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 5.2L19 10l-5.5 1.8L12 17l-1.5-5.2L5 10l5.5-1.8L12 3Z"/></svg>
+          <span><span data-zh>关于 vibecoding 的经历和看法</span><span data-en>Notes on vibecoding</span></span>
         </a>
         <a class="recent-item" href="works.html#dsh-jupyter">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M14 4l-4 16"/></svg>
@@ -126,7 +126,7 @@
           <a class="topbar-brand" href="blog.html">
             <svg class="brand-mark topbar-mark" viewBox="2 10 60 50" aria-hidden="true" fill="none"><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2.6" fill="currentColor"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
             <span class="topbar-title">Kiku</span>
-            <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>第一篇博客</span><span data-en>Post #1</span></span>
+            <span class="mode-pill"><span class="mode-pill-dot" aria-hidden="true"></span><span data-zh>博客 · 第 3 篇</span><span data-en>Post #3</span></span>
           </a>
         </div>
         <div class="topbar-right">
@@ -254,6 +254,10 @@ loginctl enable-linger &quot;$USER&quot;</code></pre>
 <p>平时用 <code>lumen</code>、<code>lumen restart</code>、<code>lumen status</code>、<code>lumen logs 100</code> 等命令管理。放行防火墙端口后：</p>
 <pre><code>sudo ufw allow 8080/tcp</code></pre>
 <p>手机连同一个 Wi-Fi，打开 <code>http://&lt;电脑局域网IP&gt;:8080/</code>，当然你也可以使用android-tools做一个webview的安卓app</p>
+<figure class="article-photo is-phone">
+  <img src="assets/omarchy/lumen-settings.jpg" alt="手机端 Lumen 媒体库播放器设置界面，包含字体大小、玻璃组件间距、定时停止、应用主题与刷新资料库选项" width="460" height="1024" loading="lazy" decoding="async">
+  <figcaption>手机端 Lumen 播放器设置界面：字体、玻璃组件、定时停止、主题与刷新资料库</figcaption>
+</figure>
 <hr>
 <h2 id="s3">二、平板手写拓展屏：Hyprland 虚拟屏 + Sunshine + Moonlight</h2>
 <p><strong>Hyprland 开一块虚拟显示器（<code>HEADLESS-3</code>）→ Sunshine 只抓这一块屏并且静音 → 平板用 Moonlight 连进来。</strong> 主屏分辨率和电脑声音完全不被打扰。</p>
@@ -298,6 +302,10 @@ sudo ufw allow in on &lt;USB网卡名&gt; to any port 48000:48010 proto udp
 sudo ufw reload</code></pre>
 <blockquote><p>很多人会尝试用 <code>adb reverse</code> 转发 Sunshine 端口，但它对画面串流依赖的 UDP 转发支持并不稳定，实操下来远不如 USB 网络共享省心。</p></blockquote>
 <p>最后在平板 Moonlight 设置里把输入模式切到<strong>触控屏 / 直接点按（Touchscreen）</strong>，不要用模拟鼠标模式，手写笔才能指哪打哪。</p>
+<figure class="article-photo is-portrait">
+  <img src="assets/omarchy/tablet-stylus.jpg" alt="笔记本主屏与下方平板副屏联动实拍，使用触控笔在平板上用红笔批注线性回归题目" width="768" height="1024" loading="lazy" decoding="async">
+  <figcaption>实拍：笔记本主屏与平板副屏联动，用触控笔在副屏上直接批注习题</figcaption>
+</figure>
 <hr>
 <h2 id="s4">三、电脑上直接控手机：<code>scrcpy</code></h2>
 <p>装完 <code>scrcpy</code> 和 <code>android-tools</code>，手机打开「开发者选项 → USB 调试」。小米 / 红米这类系统还要多开一个 <strong>「USB 调试（安全设置）」</strong>，否则只能看画面、点不动。连上线后先 <code>adb devices -l</code> 确认一下。</p>
@@ -319,6 +327,10 @@ StartupNotify=false</code></pre>
 </ul>
 <p>想更省事的话，也可以在 <code>~/.config/hypr/bindings.lua</code> 里绑个快捷键一键唤起：</p>
 <pre><code>o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;scrcpy&quot;, { launch = &quot;scrcpy -S --keyboard=uhid&quot; })</code></pre>
+<figure class="article-photo is-wide">
+  <img src="assets/omarchy/scrcpy-desktop.jpg" alt="Omarchy 桌面左侧运行 scrcpy 投屏控制手机，右侧打开文件管理器浏览 Android/Sdk 目录" width="1024" height="640" loading="lazy" decoding="async">
+  <figcaption>桌面左侧用 scrcpy 直接操控手机，右侧同时操作 Omarchy 文件管理器</figcaption>
+</figure>
 <hr>
 <h2 id="s5">四、离开局域网之后：Tailscale 串起一切</h2>
 <p>前面几样在家里 Wi-Fi 很好用，但一到校园网、访客 Wi-Fi（AP 隔离）或者出门用流量，局域网 IP 就全废了。用 <strong>Tailscale</strong> 把设备拉进同一个私有网络，不用公网 IP，也不用改路由器。</p>
@@ -337,6 +349,10 @@ tailscale serve --bg --http=80 8080
 # 可选：其他本地 Web 服务（如 5174）挂到独立 HTTPS 端口
 tailscale serve --bg --https=8443 5174</code></pre>
 <p><code>tailscale serve</code> 默认是 <strong><code>tailnet only</code></strong>，只有登录同一账号的设备能访问，不会暴露到公网。之后在任何地方打开 <code>https://&lt;HOSTNAME&gt;.&lt;TAILNET&gt;.ts.net/</code> 就能进媒体库。</p>
+<figure class="article-photo is-phone">
+  <img src="assets/omarchy/tailscale-direct.jpg" alt="手机端 Tailscale 显示与 omarchy 节点建立 Direct connection 直连，并展示 MagicDNS 与 Ping 延迟曲线" width="470" height="1024" loading="lazy" decoding="async">
+  <figcaption>手机端 Tailscale 直连 omarchy 节点（Direct connection，MagicDNS 与 Ping 延迟曲线）</figcaption>
+</figure>
 <p>Omarchy 本身还顺手带了个挺贴心的服务 <code>omarchy-tailscale-receive.service</code>：手机通过 Taildrop 分享文件给电脑时，会自动存进 <code>~/Downloads/</code>，几乎不用自己再配传文件工具。平时排查主要就看这四条：</p>
 <pre><code>tailscale status
 tailscale serve status
@@ -351,9 +367,9 @@ tailscale serve reset   # 配乱了就重置重来</code></pre>
 <li><strong>本机能开、手机打不开</strong>：先确认手机填的是电脑当前局域网 IP 而不是 <code>127.0.0.1</code> 或旧网络留下的 IP；再看 <code>journalctl -k --since &quot;10 minutes ago&quot; | grep &#x27;DPT=8080&#x27;</code> 是不是被防火墙拦了。</li>
 </ul>
 <p>折腾下来其实没用什么花哨的组件，基本都是单点很稳的小工具拼在一起。搭好一次之后，平时几乎感受不到它们的存在——对我来说，好用的配置大概就是这样。</p>
-            <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--border-subtle)">
+            <div class="article-footer-actions">
               <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-              <div class="hero-btn-row" style="margin-top:14px">
+              <div class="hero-btn-row">
                 <button class="btn-tonal js-copy-link" type="button"><span data-zh>复制文章链接</span><span data-en>Copy link</span></button>
                 <a class="btn-primary" href="blog-luks-btrfs.html"><span data-zh>上一篇：缩小 LUKS + btrfs 分区 →</span><span data-en>Previous: shrinking LUKS + btrfs →</span></a>
               </div>
@@ -386,6 +402,6 @@ tailscale serve reset   # 配乱了就重置重来</code></pre>
       <a class="tab-item is-active" href="blog.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261225p"></script>
+  <script src="script.js?v=20261225s"></script>
 </body>
 </html>

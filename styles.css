@@ -3082,3 +3082,328 @@ body.toc-open .article-toc { transform: translate(0, -50%); }
 .about-rank { font-weight: 500; font-size: 0.88rem; }
 .about-rows li { padding: 8px 0; font-size: 0.94rem; }
 .about-block .stack-pills li { font-size: 0.8rem; padding: 4px 12px; }
+
+/* Single centered reading column (TOC is a fixed drawer, no phantom right column) */
+.article-layout {
+  display: block;
+  max-width: 740px;
+  margin: 0 auto;
+}
+.site-footer.footer-wide {
+  max-width: 740px;
+}
+
+/* Article footer actions: clean spacing, zero divider/underline */
+.article-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 0;
+}
+.article-footer-actions .hero-btn-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Align TOC edge handle vertically with centered TOC drawer + subtle grip mark */
+.toc-handle {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: right 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.toc-handle::after {
+  content: "";
+  width: 2px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--text-muted);
+  opacity: 0.65;
+}
+body.toc-open .toc-handle {
+  right: calc(min(184px, 56vw) + 8px);
+}
+body.toc-open .toc-handle::after {
+  background: var(--terra);
+  opacity: 0.95;
+}
+
+/* Keep prose code blocks & inline links readable in dark/light */
+.prose blockquote {
+  margin: 18px 0 20px;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 28px 0;
+}
+.blog-post-card {
+  margin-bottom: 10px;
+}
+
+/* Article embedded photos (aspect-aware sizing so mobile screenshots stay tidy) */
+.article-photo {
+  margin: 22px auto 26px;
+  text-align: center;
+}
+.article-photo img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-surface);
+}
+.article-photo.is-phone img {
+  max-width: 300px;
+}
+.article-photo.is-portrait img {
+  max-width: 460px;
+}
+.article-photo.is-wide img {
+  max-width: 100%;
+}
+.article-photo figcaption {
+  margin-top: 9px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+@media (max-width: 560px) {
+  .article-photo.is-phone img {
+    max-width: 82%;
+  }
+  .article-photo.is-portrait img {
+    max-width: 100%;
+  }
+}
+
+/* Slightly more opaque dark-mode TOC drawer for better readability over text */
+html[data-theme="dark"] .article-toc {
+  background: rgba(34, 32, 29, 0.88);
+}
+
+/* About page redesign: clean card rhythm matching blog & works */
+.about-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.about-card {
+  background: #ffffff;
+  border: 1px solid #e8e4da;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 14px rgba(60, 50, 30, 0.05);
+}
+html[data-theme="dark"] .about-card {
+  background: #242220;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.about-profile-card {
+  padding: 24px 26px 20px;
+}
+.about-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+.about-meta {
+  margin: 6px 0 14px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.about-bio {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+.about-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+.about-stats-bar div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.about-stats-bar strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.about-stats-bar span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.about-card h2 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.about-kv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.about-kv li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.about-k {
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.about-link {
+  color: var(--text);
+  font-weight: 600;
+}
+.about-link:hover {
+  color: var(--terra);
+}
+.about-v {
+  color: var(--text);
+  text-align: right;
+  font-weight: 500;
+}
+.about-v.is-accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+.about-v.is-mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+.about-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.about-tags li {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .about-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-profile-card,
+  .about-card {
+    padding: 18px;
+  }
+  .about-kv li {
+    gap: 10px;
+  }
+}
+
+/* Unified centered column & crisp collapsed sidebar rail */
+body.sidebar-collapsed .sidebar .brand-link,
+body.sidebar-collapsed .sidebar .label-text,
+body.sidebar-collapsed .sidebar .sidebar-section-label,
+body.sidebar-collapsed .sidebar .sidebar-recent,
+body.sidebar-collapsed .sidebar .sidebar-location {
+  display: none;
+}
+body.sidebar-collapsed .sidebar .sidebar-top {
+  gap: 0;
+  justify-content: center;
+}
+body.sidebar-collapsed .sidebar .sidebar-nav,
+body.sidebar-collapsed .sidebar .sidebar-footer {
+  align-items: center;
+  gap: 4px;
+}
+body.sidebar-collapsed .sidebar .nav-item,
+body.sidebar-collapsed .sidebar .sidebar-tool {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  border-radius: 12px;
+}
+body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* Keep cards, topbar, workspace, article, about, and footer cleanly centered together */
+.workspace {
+  max-width: 808px;
+}
+.site-footer,
+.site-footer.footer-wide {
+  max-width: 808px;
+}
+.featured-post-card,
+.work-detail-card {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.featured-post-card:first-of-type,
+.works-stack .work-detail-card:first-child {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (min-width: 781px) {
+  .topbar {
+    display: none;
+  }
+  .workspace {
+    padding-top: 34px;
+  }
+}

@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/about.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225p">
+  <link rel="stylesheet" href="styles.css?v=20261225u">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -140,52 +140,79 @@
       </header>
 
       <main id="main" class="workspace">
-        <div class="about-wrap">
-          <svg class="about-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f0eee6"/><path d="M8.5 46C15 33 20.5 18.5 26.5 18.5c5.6 0 6.4 10.5 9.3 16.2" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><circle cx="37.6" cy="36.6" r="2" fill="#141413"/><path d="M40.8 38.6c2.8-6.4 8.6-7.4 8.2-2.6-.4 4.4-6.8 5-6.2 9.2.5 3.6 4.4 4.3 7.7 4.3" fill="none" stroke="#141413" stroke-width="3.4" stroke-linecap="round"/><rect x="52.2" y="44.6" width="6.4" height="9.6" rx="1.6" fill="#d97757"/></svg>
-          <p class="about-eyebrow"><span data-zh>关于我 · ABOUT</span><span data-en>ABOUT</span></p>
-          <h1 class="about-headline"><span data-zh>我是 Kiku。</span><span data-en>I’m Kiku.</span></h1>
-          <p class="about-intro">
-            <span data-zh>中南民族大学数据科学在读，坐标武汉。白天上课，晚上折腾 Linux 和 AI Agent，把踩过的坑写成笔记放在这里。</span>
-            <span data-en>Data science student in Wuhan. Linux and AI agents at night, notes on every trap I step in.</span>
-          </p>
-          <div class="about-stats">
-            <div><strong>3</strong><span><span data-zh>篇博客</span><span data-en>posts</span></span></div>
-            <div><strong>3</strong><span><span data-zh>个开源项目</span><span data-en>projects</span></span></div>
-            <div><strong>百川</strong><span><span data-zh>异人之下段位</span><span data-en>Yi Ren Zhi Xia rank</span></span></div>
+        <div class="about-page">
+          <section class="about-card about-profile-card" aria-labelledby="about-name">
+            <h1 id="about-name" class="about-title"><span data-zh>我是 Kiku。</span><span data-en>I’m Kiku.</span></h1>
+            <p class="about-meta">
+              <span data-zh>中南民族大学 · 数据科学 · 武汉</span>
+              <span data-en>South-Central Minzu University · Data Science · Wuhan</span>
+            </p>
+            <p class="about-bio">
+              <span data-zh>白天上课，空闲时间写点开源小工具、用 Linux 和 AI Agent 解决日常问题，顺手把踩过的坑写成笔记。</span>
+              <span data-en>Student by day; building small open-source tools and documenting Linux &amp; AI agent notes on the side.</span>
+            </p>
+            <div class="about-stats-bar">
+              <div><strong>3</strong><span><span data-zh>篇博客</span><span data-en>posts</span></span></div>
+              <div><strong>3</strong><span><span data-zh>个开源项目</span><span data-en>projects</span></span></div>
+              <div><strong>2026</strong><span><span data-zh>开始记录</span><span data-en>started</span></span></div>
+            </div>
+          </section>
+
+          <div class="about-bento">
+            <section class="about-card" aria-labelledby="now-title">
+              <h2 id="now-title"><span data-zh>近况</span><span data-en>Now</span></h2>
+              <ul class="about-kv">
+                <li>
+                  <span class="about-k"><span data-zh>在学</span><span data-en>Learning</span></span>
+                  <span class="about-v"><span data-zh>C 指针 → Linux 内核与驱动</span><span data-en>C pointers → Linux kernel</span></span>
+                </li>
+                <li>
+                  <span class="about-k"><span data-zh>在找</span><span data-en>Looking for</span></span>
+                  <span class="about-v"><span data-zh>远程实习</span><span data-en>Remote internship</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="about-card" aria-labelledby="stack-title">
+              <h2 id="stack-title"><span data-zh>常用工具</span><span data-en>Tools</span></h2>
+              <ul class="about-tags">
+                <li>Python</li>
+                <li>TypeScript</li>
+                <li>Jupyter / Pandas</li>
+                <li>Linux / Omarchy</li>
+                <li>Git / GitHub</li>
+                <li>AI Agents</li>
+              </ul>
+            </section>
+
+            <section class="about-card" aria-labelledby="games-title">
+              <h2 id="games-title"><span data-zh>游戏</span><span data-en>Games</span></h2>
+              <ul class="about-kv">
+                <li>
+                  <span class="about-k"><span data-zh>和平精英</span><span data-en>Game for Peace</span></span>
+                  <span class="about-v is-accent"><span data-zh>王牌18星</span><span data-en>Ace 18★</span></span>
+                </li>
+                <li>
+                  <span class="about-k"><span data-zh>异人之下</span><span data-en>Yi Ren Zhi Xia</span></span>
+                  <span class="about-v is-accent"><span data-zh>百川一</span><span data-en>Baichuan I</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="about-card" aria-labelledby="find-title">
+              <h2 id="find-title"><span data-zh>找到我</span><span data-en>Contact</span></h2>
+              <ul class="about-kv">
+                <li>
+                  <a class="about-k about-link" href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a>
+                  <span class="about-v is-mono">kikulmj</span>
+                </li>
+                <li>
+                  <a class="about-k about-link" href="mailto:kiunow6@gmail.com">Email ↗</a>
+                  <span class="about-v is-mono">kiunow6@gmail.com</span>
+                </li>
+              </ul>
+            </section>
           </div>
-
-          <section class="about-block" aria-labelledby="interests-title">
-            <h2 id="interests-title"><span data-zh>兴趣</span><span data-en>Interests</span></h2>
-            <ul class="about-rows">
-              <li><span class="about-name"><span data-zh>异人之下</span><span data-en>Yi Ren Zhi Xia</span></span><span class="about-rank"><span data-zh>百川</span><span data-en>Baichuan</span></span></li>
-              <li><span class="about-name"><span data-zh>和平精英</span><span data-en>Game for Peace</span></span><span class="about-rank"><span data-zh>王牌</span><span data-en>Ace</span></span></li>
-              <li><span class="about-name">Linux / Omarchy</span><span class="about-rank"><span data-zh>深夜折腾</span><span data-en>Late nights</span></span></li>
-            </ul>
-          </section>
-
-          <section class="about-block" aria-labelledby="stack-title">
-            <h2 id="stack-title"><span data-zh>常用工具</span><span data-en>Tools</span></h2>
-            <ul class="stack-pills">
-              <li>Python</li><li>TypeScript</li><li>Jupyter / Pandas</li>
-              <li>Linux / Omarchy</li><li>Git / GitHub</li><li>AI Agents</li>
-            </ul>
-          </section>
-
-          <section class="about-block" aria-labelledby="now-title">
-            <h2 id="now-title">Now</h2>
-            <ul class="about-rows">
-              <li><span class="about-name"><span data-zh>在学</span><span data-en>Learning</span></span><span class="about-rank"><span data-zh>C 指针 → Linux 内核与驱动</span><span data-en>C pointers → Linux kernel</span></span></li>
-              <li><span class="about-name"><span data-zh>在找</span><span data-en>Looking for</span></span><span class="about-rank"><span data-zh>远程实习</span><span data-en>Remote internship</span></span></li>
-            </ul>
-          </section>
-
-          <section class="about-block" aria-labelledby="find-title">
-            <h2 id="find-title"><span data-zh>找到我</span><span data-en>Find me</span></h2>
-            <ul class="about-rows">
-              <li><a class="about-name" href="https://github.com/kikulmj" target="_blank" rel="me noopener">GitHub ↗</a><span class="about-rank">kikulmj</span></li>
-              <li><a class="about-name" href="mailto:kiunow6@gmail.com">Email ↗</a><span class="about-rank">kiunow6@gmail.com</span></li>
-            </ul>
-          </section>
         </div>
       </main>
 
@@ -201,6 +228,6 @@
       <a class="tab-item" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M8 8h7M8 12h7M8 16h4"/></svg><span><span data-zh>博客</span><span data-en>Blog</span></span></a>
       <a class="tab-item is-active" href="about.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg><span><span data-zh>关于</span><span data-en>About</span></span></a>
     </nav>
-  <script src="script.js?v=20261225p"></script>
+  <script src="script.js?v=20261225s"></script>
 </body>
 </html>
