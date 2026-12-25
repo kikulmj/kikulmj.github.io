@@ -3589,9 +3589,3 @@ html[data-theme="dark"] .about-card { background: transparent; box-shadow: none;
   padding: 14px 16px; margin-top: 18px;
 }
 
-/* About avatar: Pax at work */
-.about-avatar {
-  width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
-  display: block; margin-bottom: 14px;
-  border: 1px solid var(--border-subtle);
-}
