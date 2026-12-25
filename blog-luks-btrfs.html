@@ -218,7 +218,7 @@ cryptsetup close root</code></pre>
 <h2 id="s4">验证</h2>
 <pre><code>lsblk -f /dev/nvme0n1</code></pre>
 <figure class="article-photo is-wide">
-  <img src="assets/luks-btrfs/lsblk-result.jpg" alt="lsblk -f 终端截图：nvme0n1p1 为 /boot，nvme0n1p2 为 crypto_LUKS 2 解密后的 root btrfs，新增 nvme0n1p3 为 150 GiB ext4 分区" width="1024" height="628" loading="lazy" decoding="async">
+  <img src="assets/luks-btrfs/lsblk-result.webp" alt="lsblk -f 终端截图：nvme0n1p1 为 /boot，nvme0n1p2 为 crypto_LUKS 2 解密后的 root btrfs，新增 nvme0n1p3 为 150 GiB ext4 分区" width="1406" height="863" loading="lazy" decoding="async">
   <figcaption>分区调整后的 <code>lsblk -f</code> 实拍：<code>nvme0n1p2</code>（LUKS2 + btrfs）完好，后面新建了 150 GiB 的 <code>nvme0n1p3</code>（ext4）；注意 <code>fdisk</code> 要传整盘 <code>/dev/nvme0n1</code> 而非分区号</figcaption>
 </figure>
 <ul>

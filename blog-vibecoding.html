@@ -167,7 +167,7 @@
 <p>暑假学了点 Git，正好赶上 dsh 发布开发者版本，我就从github拉取源码并按照官方readme.md在本地构建，当时社区开发插件很火热。我是数据科学专业，平时用 Jupyter 很频繁，考虑到我在colab使用gemini辅助编程，就冒出这样一个想法：能不能做一个插件把dsh集成到Jupyter，做成类似 Colab 的体验？</p>
 <p>现在回头看，那就是啥也不知道的「许愿式编程」。可能现在12月份了你有足够的token,有足够强的模型，比如claude-fable-5.2,你可以实现那样的目标，不过至少在八月初的时候，使用deepseek和dsh来开发是不太可能的事，至少需要很长的时间才能做出demo。所以退而求其次，我参考了社区插件<code>dsh-web</code> 的文本预览和编辑功能，改出了一个能预览、能编辑 和运行<code>.ipynb</code> 的插件。通宵一晚上就跑通 demo，后来还被插件商店收录了。那段时间得出的经验就是不要重复造轮子，最好在每次有想法的时候，让你的agent检索一下github，看看有没有相关开源项目的实现。</p>
 <figure class="article-photo is-wide">
-  <img src="assets/vibecoding/dsh-jupyter-demo.jpg" alt="dsh-jupyter 仓库 README 中的 Demo 截图，展示在 dsh 右侧边栏编辑并运行 Jupyter notebook 绘制阻尼正弦波" width="1024" height="649" loading="lazy" decoding="async">
+  <img src="assets/vibecoding/dsh-jupyter-demo.webp" alt="dsh-jupyter 仓库 README 中的 Demo 截图，展示在 dsh 右侧边栏编辑并运行 Jupyter notebook 绘制阻尼正弦波" width="1480" height="939" loading="lazy" decoding="async">
   <figcaption>dsh-jupyter 的 README Demo：在 dsh 侧边栏里直接编辑、运行 .ipynb</figcaption>
 </figure>
 <p>那会还流行所谓「破甲模型」。也有各种逆向工程的工具，出于好奇心我也使用Claude Code 逆向过<code>chat.deepseek.com</code>，把它反代接入了dsh，结果喜提十天封号。所以有了能力要注意有所为有所不为，还是要把能力用在正确的有价值的方向。而不是违反用户协议甚至做一些更出格的事情。</p>
@@ -180,7 +180,7 @@
 <p>最后就是评测一个模型不能只看发布会，也不能只听别人喊「强」，还是得看 benchmark 上的实际表现，比如开源社区维护的 <a href="https://github.com/ktwu01/benchmark-radar" target="_blank" rel="noopener">Benchmark Radar</a>。普通机器学习模型的评价指标是很全面的，但是llm这边得靠很多专业人士贡献他们专业方向的benchmark了</p>
 <p>我不是那种系统学习者，更像走马观花的体验者。这一年折腾过清理磁盘、调整分区、给开源项目提第一个 issue，也折腾过逆向各种站点——前面几件大多成了，逆向则随着各家安全策略收紧，基本都以失败告终。但对我来说，这一路最有价值的收获并不是「用过多少工具」，而是让我意识到在ai 时代，我能做的事情随着模型能力的增强变得更多了。</p>
 <figure class="article-photo is-wide">
-  <img src="assets/vibecoding/hop-issue-15.jpg" alt="GitHub Issue 截图：ArjunIngole/hop #15，反馈 Omarchy ISO 无法安装，维护者回复已在 v0.3.2 修复" width="1024" height="649" loading="lazy" decoding="async">
+  <img src="assets/vibecoding/hop-issue-15.webp" alt="GitHub Issue 截图：ArjunIngole/hop #15，反馈 Omarchy ISO 无法安装，维护者回复已在 v0.3.2 修复" width="1480" height="939" loading="lazy" decoding="async">
   <figcaption>第一次给开源项目提 issue（ArjunIngole/hop #15）：自己下载的 Omarchy ISO 装不上，维护者回复 v0.3.2 已修复</figcaption>
 </figure>
 <h2 id="s5">延伸学习资源</h2>

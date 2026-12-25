@@ -255,7 +255,7 @@ loginctl enable-linger &quot;$USER&quot;</code></pre>
 <pre><code>sudo ufw allow 8080/tcp</code></pre>
 <p>手机连同一个 Wi-Fi，打开 <code>http://&lt;电脑局域网IP&gt;:8080/</code>，当然你也可以使用android-tools做一个webview的安卓app</p>
 <figure class="article-photo is-phone">
-  <img src="assets/omarchy/lumen-settings.jpg" alt="手机端 Lumen 媒体库播放器设置界面，包含字体大小、玻璃组件间距、定时停止、应用主题与刷新资料库选项" width="460" height="1024" loading="lazy" decoding="async">
+  <img src="assets/omarchy/lumen-settings.webp" alt="手机端 Lumen 媒体库播放器设置界面，包含字体大小、玻璃组件间距、定时停止、应用主题与刷新资料库选项" width="720" height="1600" loading="lazy" decoding="async">
   <figcaption>手机端 Lumen 播放器设置界面：字体、玻璃组件、定时停止、主题与刷新资料库</figcaption>
 </figure>
 <hr>
@@ -303,7 +303,7 @@ sudo ufw reload</code></pre>
 <blockquote><p>很多人会尝试用 <code>adb reverse</code> 转发 Sunshine 端口，但它对画面串流依赖的 UDP 转发支持并不稳定，实操下来远不如 USB 网络共享省心。</p></blockquote>
 <p>最后在平板 Moonlight 设置里把输入模式切到<strong>触控屏 / 直接点按（Touchscreen）</strong>，不要用模拟鼠标模式，手写笔才能指哪打哪。</p>
 <figure class="article-photo is-portrait">
-  <img src="assets/omarchy/tablet-stylus.jpg" alt="笔记本主屏与下方平板副屏联动实拍，使用触控笔在平板上用红笔批注线性回归题目" width="768" height="1024" loading="lazy" decoding="async">
+  <img src="assets/omarchy/tablet-stylus.webp" alt="笔记本主屏与下方平板副屏联动实拍，使用触控笔在平板上用红笔批注线性回归题目" width="1000" height="1333" loading="lazy" decoding="async">
   <figcaption>实拍：笔记本主屏与平板副屏联动，用触控笔在副屏上直接批注习题</figcaption>
 </figure>
 <hr>
@@ -328,7 +328,7 @@ StartupNotify=false</code></pre>
 <p>想更省事的话，也可以在 <code>~/.config/hypr/bindings.lua</code> 里绑个快捷键一键唤起：</p>
 <pre><code>o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;scrcpy&quot;, { launch = &quot;scrcpy -S --keyboard=uhid&quot; })</code></pre>
 <figure class="article-photo is-wide">
-  <img src="assets/omarchy/scrcpy-desktop.jpg" alt="Omarchy 桌面左侧运行 scrcpy 投屏控制手机，右侧打开文件管理器浏览 Android/Sdk 目录" width="1024" height="640" loading="lazy" decoding="async">
+  <img src="assets/omarchy/scrcpy-desktop.webp" alt="Omarchy 桌面左侧运行 scrcpy 投屏控制手机，右侧打开文件管理器浏览 Android/Sdk 目录" width="1480" height="925" loading="lazy" decoding="async">
   <figcaption>桌面左侧用 scrcpy 直接操控手机，右侧同时操作 Omarchy 文件管理器</figcaption>
 </figure>
 <hr>
@@ -350,7 +350,7 @@ tailscale serve --bg --http=80 8080
 tailscale serve --bg --https=8443 5174</code></pre>
 <p><code>tailscale serve</code> 默认是 <strong><code>tailnet only</code></strong>，只有登录同一账号的设备能访问，不会暴露到公网。之后在任何地方打开 <code>https://&lt;HOSTNAME&gt;.&lt;TAILNET&gt;.ts.net/</code> 就能进媒体库。</p>
 <figure class="article-photo is-phone">
-  <img src="assets/omarchy/tailscale-direct.jpg" alt="手机端 Tailscale 显示与 omarchy 节点建立 Direct connection 直连，并展示 MagicDNS 与 Ping 延迟曲线" width="470" height="1024" loading="lazy" decoding="async">
+  <img src="assets/omarchy/tailscale-direct.webp" alt="手机端 Tailscale 显示与 omarchy 节点建立 Direct connection 直连，并展示 MagicDNS 与 Ping 延迟曲线" width="813" height="1771" loading="lazy" decoding="async">
   <figcaption>手机端 Tailscale 直连 omarchy 节点（Direct connection，MagicDNS 与 Ping 延迟曲线）</figcaption>
 </figure>
 <p>Omarchy 本身还顺手带了个挺贴心的服务 <code>omarchy-tailscale-receive.service</code>：手机通过 Taildrop 分享文件给电脑时，会自动存进 <code>~/Downloads/</code>，几乎不用自己再配传文件工具。平时排查主要就看这四条：</p>
