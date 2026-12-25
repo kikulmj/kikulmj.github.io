@@ -3008,3 +3008,15 @@ html[data-theme="dark"] .work-detail-card {
 .about-stats strong { font-size: 1.15rem; }
 .about-block { margin-top: 18px; }
 .about-rows li { padding: 9px 0; }
+
+/* Header flush to top, TOC below nav, no footer rules */
+@media (max-width: 860px) {
+  .topbar, .tab-bar {
+    margin: 0; border-radius: 0; box-shadow: none;
+    border-left: none; border-right: none; border-top: none;
+  }
+  .tab-bar { border-top: none; }
+}
+.article-toc { top: 132px; right: 10px; width: min(184px, 56vw); }
+.article-footer-actions { border-top: none; padding-top: 6px; }
+.article-footer-actions a { text-decoration: none; }
