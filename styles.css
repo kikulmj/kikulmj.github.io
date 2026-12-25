@@ -3566,3 +3566,25 @@ body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
     padding-top: 34px;
   }
 }
+
+/* About: editorial paper (Liu picked candidate 1, 2026-12-25) */
+.about-page { max-width: 640px; gap: 0; }
+.about-card {
+  background: transparent; border: none; border-radius: 0; box-shadow: none;
+  padding: 18px 2px; border-top: 1px solid var(--border-subtle);
+}
+html[data-theme="dark"] .about-card { background: transparent; box-shadow: none; }
+.about-profile-card { border-top: none; padding: 8px 2px 20px; }
+.about-title { font-size: 1.9rem; }
+.about-meta { letter-spacing: 0.06em; font-size: 0.8rem; margin: 8px 0 12px; }
+.about-bento { grid-template-columns: 1fr; gap: 0; }
+.about-card h2 { letter-spacing: 0.16em; margin-bottom: 10px; }
+.about-tags li {
+  background: transparent; border: none; padding: 2px 0; border-radius: 0;
+  color: var(--text-secondary);
+}
+.about-tags li:not(:last-child)::after { content: " ·"; color: var(--text-muted); }
+.about-pgp-card {
+  border: 1px solid var(--border-subtle); border-radius: 10px;
+  padding: 14px 16px; margin-top: 18px;
+}
