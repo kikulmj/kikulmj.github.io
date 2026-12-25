@@ -4486,3 +4486,49 @@ body.page-about .about-page {
     padding-right: 0;
   }
 }
+
+/* Mobile about: one content axis, no stray dividers */
+@media (max-width: 640px) {
+  .about-stats-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .about-stats-bar div,
+  .about-stats-bar div:first-child,
+  .about-stats-bar div + div {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0;
+    border-left: 0;
+  }
+  .about-kv li,
+  .about-contact-row {
+    grid-template-columns: 4em minmax(0, 1fr);
+  }
+  .about-tags {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .about-tags li {
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  .about-pgp-fp {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .about-pgp-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary);
+  }
+  .about-pgp-fingerprint {
+    justify-content: start;
+  }
+}
