@@ -3281,8 +3281,8 @@ html[data-theme="dark"] .about-card.about-profile-card {
 }
 .about-profile-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 26px;
   align-items: start;
 }
 .about-profile-text {
@@ -3322,16 +3322,16 @@ html[data-theme="dark"] .about-card.about-profile-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
-  padding-left: 22px;
+  padding-left: 24px;
   border-left: 1px solid var(--border-subtle);
   text-align: center;
 }
 .about-figure {
   margin: 0;
-  width: 104px;
-  max-width: 104px;
+  width: 124px;
+  max-width: 124px;
 }
 .about-figure img {
   width: 100%;
@@ -3348,21 +3348,21 @@ html[data-theme="dark"] .about-card.about-profile-card {
 }
 .about-agent-name {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.96rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--text-secondary);
 }
 .about-agent-role {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   line-height: 1.4;
   color: var(--text-muted);
 }
 .about-agent-email {
-  margin-top: 4px;
+  margin-top: 5px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.45;
   color: var(--text-muted);
   word-break: break-all;
@@ -3693,15 +3693,15 @@ html[data-theme="dark"] .about-card.about-profile-card {
 }
 @media (max-width: 640px) {
   .about-profile-top {
-    grid-template-columns: minmax(0, 1fr) 140px;
+    grid-template-columns: minmax(0, 1fr) 158px;
     gap: 18px;
   }
   .about-agent {
-    padding-left: 16px;
+    padding-left: 18px;
   }
   .about-figure {
-    width: 96px;
-    max-width: 96px;
+    width: 110px;
+    max-width: 110px;
   }
   .about-bio {
     font-size: 0.96rem;
@@ -3724,29 +3724,29 @@ html[data-theme="dark"] .about-card.about-profile-card {
   }
   .about-agent {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     align-items: center;
-    gap: 12px;
-    padding: 12px 0 0;
+    gap: 14px;
+    padding: 14px 0 0;
     border-left: 0;
     border-top: 1px solid var(--border-subtle);
     text-align: left;
   }
   .about-figure {
-    width: 76px;
-    max-width: 76px;
+    width: 88px;
+    max-width: 88px;
   }
   .about-agent-info {
     align-items: flex-start;
   }
   .about-agent-name {
-    font-size: 0.86rem;
+    font-size: 0.94rem;
   }
   .about-agent-role {
-    font-size: 0.78rem;
+    font-size: 0.82rem;
   }
   .about-agent-email {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
   }
 }
