@@ -3569,7 +3569,7 @@ body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
 
 
 /* About figure: Pax at work, full image */
-.about-figure { margin: 18px 0 4px; max-width: 340px; }
+.about-figure { margin: 4px auto 16px; max-width: 220px; text-align: center; }
 .about-figure img {
   width: 100%; height: auto; display: block;
 }
