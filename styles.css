@@ -3572,7 +3572,6 @@ body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
 .about-figure { margin: 18px 0 4px; max-width: 340px; }
 .about-figure img {
   width: 100%; height: auto; display: block;
-  border-radius: 12px; border: 1px solid var(--border-subtle);
 }
 .about-figure figcaption {
   margin-top: 8px; font-size: 0.8rem; color: var(--text-muted);
