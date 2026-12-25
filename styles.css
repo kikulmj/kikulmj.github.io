@@ -3061,3 +3061,10 @@ body.toc-open .article-toc {
 html[data-theme="dark"] .toc-handle {
   background: rgba(52,50,46,0.42); border-color: rgba(255,255,255,0.13);
 }
+
+/* TOC: right side, vertically centered */
+.article-toc {
+  left: auto; right: 8px; top: 50%;
+  transform: translate(calc(100% + 16px), -50%);
+}
+body.toc-open .article-toc { transform: translate(0, -50%); }
