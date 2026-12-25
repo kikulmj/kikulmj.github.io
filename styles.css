@@ -2986,3 +2986,16 @@ html[data-theme="dark"] .work-detail-card { box-shadow: 0 4px 14px rgba(0,0,0,0.
 }
 .featured-post-card .btn-primary { margin-top: 0; padding: 0; line-height: 1.4; }
 .featured-post-card, .work-detail-card { padding-top: 12px; padding-bottom: 12px; }
+
+/* Glass only where it floats: cards solid again, plain ground */
+body { background: #FAF9F5; }
+html[data-theme="dark"] body { background: #1c1b19; }
+.featured-post-card, .work-detail-card {
+  background: #ffffff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid #e8e4da;
+}
+html[data-theme="dark"] .featured-post-card,
+html[data-theme="dark"] .work-detail-card {
+  background: #242220; border-color: rgba(255,255,255,0.10);
+}
