@@ -3020,3 +3020,15 @@ html[data-theme="dark"] .work-detail-card {
 .article-toc { top: 132px; right: 10px; width: min(184px, 56vw); }
 .article-footer-actions { border-top: none; padding-top: 6px; }
 .article-footer-actions a { text-decoration: none; }
+
+/* Cards a bit shorter, tighter gaps, closer to screen edges */
+@media (max-width: 860px) {
+  .workspace { padding-left: 10px; padding-right: 10px; }
+}
+.featured-post-card, .work-detail-card {
+  padding-top: 10px; padding-bottom: 10px;
+  margin-bottom: 10px !important;
+}
+.featured-post-card h3, .work-detail-card h3 { margin: 3px 0 1px; }
+.featured-post-card .post-excerpt, .work-detail-card .post-excerpt { margin: 1px 0 4px; }
+.post-meta-row { margin-bottom: 1px; }
