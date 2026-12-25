@@ -3043,3 +3043,21 @@ html[data-theme="dark"] .work-detail-card {
 body.toc-open .article-toc {
   transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
 }
+
+/* Footer buttons: no underline at all; TOC handle: thin glass strip */
+.article-footer-actions a, .article-footer-actions a:hover {
+  text-decoration: none !important; border-bottom: none !important;
+  box-shadow: none !important; background-image: none !important;
+}
+.toc-handle {
+  width: 14px; height: 64px; padding: 0; font-size: 0; color: transparent;
+  background: rgba(255,255,255,0.38);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.65); border-right: none;
+  border-radius: 8px 0 0 8px;
+  box-shadow: -4px 4px 16px rgba(60,50,30,0.10);
+}
+html[data-theme="dark"] .toc-handle {
+  background: rgba(52,50,46,0.42); border-color: rgba(255,255,255,0.13);
+}
