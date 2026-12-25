@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/about.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225v">
+  <link rel="stylesheet" href="styles.css?v=20261225w">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -215,23 +215,27 @@
           </div>
 
           <section class="about-card about-pgp-card" aria-labelledby="pgp-title">
-            <h2 id="pgp-title"><span data-zh>PGP 公钥</span><span data-en>PGP Key</span></h2>
-            <ul class="about-kv">
-              <li>
-                <span class="about-k"><span data-zh>指纹</span><span data-en>Fingerprint</span></span>
-                <span class="about-v is-mono">337F B9D5 E6D7 C120 AF96 8F2A EC04 4814 0CA2 0659</span>
-              </li>
-            </ul>
-            <div class="about-pgp-actions">
-              <button class="btn-tonal js-copy-key" type="button">
-                <span data-zh>复制公钥</span><span data-en>Copy key</span>
-              </button>
-              <a class="btn-tonal" href="public.asc" download="kiku-public.asc">
-                <span data-zh>下载 .asc</span><span data-en>Download .asc</span>
-              </a>
+            <div class="about-pgp-head">
+              <h2 id="pgp-title"><span data-zh>PGP 公钥</span><span data-en>PGP Key</span></h2>
+              <div class="about-pgp-actions">
+                <button class="about-pgp-btn about-pgp-copy js-copy-key" type="button" title="复制 PGP 公钥" aria-label="复制 PGP 公钥">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <span data-zh>复制</span><span data-en>Copy</span>
+                </button>
+                <a class="about-pgp-btn about-pgp-download" href="public.asc" download="kiku-public.asc" title="下载 PGP 公钥 .asc" aria-label="下载 PGP 公钥 .asc">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+                  <span data-zh>下载</span><span data-en>Download</span>
+                </a>
+              </div>
             </div>
             <details class="about-pgp-details">
-              <summary><span data-zh>查看完整公钥</span><span data-en>Show full key</span></summary>
+              <summary class="about-pgp-fp">
+                <span class="about-pgp-label"><span data-zh>指纹</span><span data-en>Fingerprint</span></span>
+                <code class="about-pgp-fingerprint">
+                  <span>337F</span><span>B9D5</span><span>E6D7</span><span>C120</span><span>AF96</span><span>8F2A</span><span>EC04</span><span>4814</span><span>0CA2</span><span>0659</span>
+                </code>
+                <svg class="about-pgp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
               <pre class="about-pgp-key" id="pgp-public-key">-----BEGIN PGP PUBLIC KEY BLOCK-----
 
 mDMEaw1maxYJKwYBBAHaRw8BAQdA7yEno+jIi2ggPbIFNvN37l/+PDWe1iIW4Ux2
