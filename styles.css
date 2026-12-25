@@ -3197,7 +3197,7 @@ html[data-theme="dark"] .article-toc {
   background: rgba(34, 32, 29, 0.88);
 }
 
-/* About page redesign: clean card rhythm matching blog & works */
+/* About page: editorial profile, one info sheet, quiet PGP strip */
 .about-page {
   max-width: 760px;
   margin: 0 auto;
@@ -3210,41 +3210,98 @@ html[data-theme="dark"] .article-toc {
   background: #ffffff;
   border: 1px solid #e8e4da;
   border-radius: 12px;
-  padding: 20px 22px;
-  box-shadow: 0 4px 14px rgba(60, 50, 30, 0.05);
+  padding: 20px 24px;
+  box-shadow: 0 2px 10px rgba(60, 50, 30, 0.04);
 }
 html[data-theme="dark"] .about-card {
   background: #242220;
   border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
 }
-.about-profile-card {
-  padding: 24px 26px 20px;
+
+/* Profile sits directly on the page: no box, no shadow */
+.about-card.about-profile-card {
+  padding: 6px 4px 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-theme="dark"] .about-card.about-profile-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.about-profile-top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.about-profile-text {
+  flex: 1;
+  min-width: 0;
 }
 .about-title {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.15;
   color: var(--text);
 }
 .about-meta {
-  margin: 6px 0 14px;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
   font-size: 0.86rem;
+  line-height: 1.55;
   color: var(--text-muted);
 }
-.about-bio {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.72;
+.about-meta-school {
   color: var(--text-secondary);
-  max-width: 600px;
+}
+.about-meta-loc {
+  color: var(--text-muted);
+}
+.about-figure {
+  margin: 0;
+  flex: 0 0 auto;
+  width: 132px;
+  max-width: 132px;
+  text-align: center;
+}
+.about-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.about-figure figcaption {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.about-figure-name {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.about-bio {
+  margin: 18px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+  max-width: 620px;
 }
 .about-stats-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 10px 28px;
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
@@ -3263,18 +3320,41 @@ html[data-theme="dark"] .about-card {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
-.about-bento {
+
+/* Info sheet: four sections divided by rules, not four cards */
+.about-info-card {
+  padding: 22px 24px;
+}
+.about-info-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+}
+.about-info-grid > section {
+  padding: 2px 24px 20px;
+  min-width: 0;
+}
+.about-info-grid > section:nth-child(odd) {
+  padding-left: 0;
+}
+.about-info-grid > section:nth-child(even) {
+  padding-right: 0;
+  border-left: 1px solid var(--border-subtle);
+}
+.about-info-grid > section:nth-child(n + 3) {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.about-info-grid > section:nth-child(3),
+.about-info-grid > section:nth-child(4) {
+  padding-bottom: 2px;
 }
 .about-card h2 {
-  margin: 0 0 12px;
-  font-size: 0.78rem;
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
 }
 .about-kv {
   list-style: none;
@@ -3282,7 +3362,7 @@ html[data-theme="dark"] .about-card {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 .about-kv li {
   display: flex;
@@ -3295,13 +3375,6 @@ html[data-theme="dark"] .about-card {
   color: var(--text-secondary);
   font-weight: 500;
   flex-shrink: 0;
-}
-.about-link {
-  color: var(--text);
-  font-weight: 600;
-}
-.about-link:hover {
-  color: var(--terra);
 }
 .about-v {
   color: var(--text);
@@ -3335,8 +3408,42 @@ html[data-theme="dark"] .about-card {
   color: var(--text);
   font-weight: 500;
 }
+
+/* Contact: whole row is the link */
+.about-contact-list {
+  margin: -4px -8px;
+  gap: 2px;
+}
+.about-contact-list li {
+  display: block;
+  font-size: 0.9rem;
+}
+.about-contact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background-color 0.18s var(--ease);
+}
+.about-contact-row:hover {
+  background: var(--bg-surface);
+}
+.about-contact-row:hover .about-k {
+  color: var(--text);
+}
+.about-contact-row:hover .about-v {
+  color: var(--accent);
+}
+.about-contact-row:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+/* PGP strip: neutral controls, technical detail on demand */
 .about-pgp-card {
-  padding: 14px 16px;
+  padding: 16px 18px;
 }
 .about-pgp-head {
   display: flex;
@@ -3369,7 +3476,7 @@ html[data-theme="dark"] .about-card {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+  transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
 }
 .about-pgp-btn svg {
   width: 14px;
@@ -3378,25 +3485,11 @@ html[data-theme="dark"] .about-card {
 }
 .about-pgp-btn:hover {
   background: var(--bg-surface);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .about-pgp-btn:active {
   transform: scale(0.97);
-}
-.about-pgp-copy {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-.about-pgp-copy:hover {
-  background: var(--terra-deep);
-  border-color: var(--terra-deep);
-}
-html[data-theme="dark"] .about-pgp-copy {
-  color: #1a1714;
-}
-html[data-theme="dark"] .about-pgp-copy:hover {
-  background: color-mix(in srgb, var(--accent) 88%, #ffffff);
-  border-color: color-mix(in srgb, var(--accent) 88%, #ffffff);
 }
 .about-pgp-details {
   margin: 0;
@@ -3478,28 +3571,123 @@ html[data-theme="dark"] .about-pgp-copy:hover {
   white-space: pre-wrap;
   word-break: break-all;
 }
+
 @media (max-width: 640px) {
-  .about-bento {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-profile-card,
-  .about-card {
+  .about-info-card {
     padding: 18px;
   }
   .about-pgp-card {
     padding: 14px 16px;
   }
+  .about-profile-card {
+    padding: 4px 2px 0;
+  }
+  .about-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-info-grid > section {
+    padding: 16px 0;
+    border-left: 0;
+  }
+  .about-info-grid > section:nth-child(odd),
+  .about-info-grid > section:nth-child(even) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+  .about-info-grid > section + section {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .about-info-grid > section:nth-child(1) {
+    padding-top: 2px;
+    padding-bottom: 16px;
+  }
+  .about-info-grid > section:nth-child(2) {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .about-info-grid > section:nth-child(3) {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .about-info-grid > section:nth-child(4) {
+    padding-top: 16px;
+    padding-bottom: 2px;
+  }
   .about-kv li {
     gap: 10px;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 560px) {
+  .about-profile-top {
+    gap: 14px;
+  }
+  .about-figure {
+    width: 104px;
+    max-width: 104px;
+  }
+  .about-title {
+    font-size: 1.8rem;
+  }
+  .about-meta {
+    font-size: 0.82rem;
+    gap: 2px 10px;
+  }
+}
+@media (max-width: 380px) {
+  .about-page {
+    gap: 12px;
+  }
+  .about-profile-top {
+    gap: 12px;
+  }
+  .about-figure {
+    width: 88px;
+    max-width: 88px;
+  }
+  .about-title {
+    font-size: 1.7rem;
+  }
+  .about-meta {
+    font-size: 0.8rem;
+  }
+  .about-bio {
+    margin-top: 16px;
+    font-size: 0.92rem;
+  }
+  .about-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .about-stats-bar div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .about-stats-bar strong {
+    font-size: 1.08rem;
+  }
+  .about-stats-bar span {
+    font-size: 0.78rem;
+  }
+  .about-info-card,
+  .about-pgp-card {
+    padding: 16px 14px;
+  }
+  .about-pgp-actions {
+    gap: 5px;
+  }
+  .about-pgp-btn {
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
   .about-pgp-fp {
     gap: 6px;
     padding: 8px;
   }
   .about-pgp-label {
-    font-size: 0.62rem;
+    font-size: 0.64rem;
     letter-spacing: 0.02em;
   }
   .about-pgp-fingerprint {
@@ -3567,36 +3755,3 @@ body.sidebar-collapsed .sidebar .sidebar-top .icon-btn {
   }
 }
 
-
-/* About figure: Pax at work, full image */
-.about-figure { margin: 4px auto 16px; max-width: 220px; text-align: center; }
-.about-figure img {
-  width: 100%; height: auto; display: block;
-}
-.about-figure figcaption {
-  margin-top: 8px; font-size: 0.8rem; color: var(--text-muted);
-  letter-spacing: 0.04em;
-}
-
-/* About profile: text left, Pax right */
-.about-profile-card { display: flex; gap: 20px; align-items: flex-start; }
-.about-profile-text { flex: 1; min-width: 0; }
-.about-figure { margin: 0; max-width: 150px; flex-shrink: 0; text-align: center; }
-@media (max-width: 560px) {
-  .about-figure { max-width: 110px; }
-  .about-profile-card { gap: 14px; }
-}
-
-/* About profile v4: top row centered, bio below */
-.about-profile-card { display: block; }
-.about-profile-top { display: flex; gap: 16px; align-items: center; }
-.about-profile-text { flex: 1; min-width: 0; }
-.about-title { font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; }
-.about-meta { font-size: 0.8rem; letter-spacing: 0.08em; margin: 10px 0 0; color: #9a9587; }
-.about-figure { margin: 0; max-width: 100px; flex-shrink: 0; text-align: center; }
-.about-figure img { border-radius: 12px; }
-.about-figure figcaption { margin-top: 7px; font-size: 0.74rem; color: #9a9587; white-space: nowrap; letter-spacing: 0; }
-.about-bio { margin-top: 18px; font-size: 0.94rem; line-height: 1.8; max-width: none; }
-.about-stats-bar { margin-top: 18px; padding-top: 14px; gap: 26px; }
-.about-stats-bar strong { font-size: 1.15rem; }
-.about-stats-bar span { font-size: 0.85rem; color: #9a9587; }
