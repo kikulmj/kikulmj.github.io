@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog-omarchy.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225v">
+  <link rel="stylesheet" href="styles.css?v=20261225pager">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -367,13 +367,12 @@ tailscale serve reset   # 配乱了就重置重来</code></pre>
 <li><strong>本机能开、手机打不开</strong>：先确认手机填的是电脑当前局域网 IP 而不是 <code>127.0.0.1</code> 或旧网络留下的 IP；再看 <code>journalctl -k --since &quot;10 minutes ago&quot; | grep &#x27;DPT=8080&#x27;</code> 是不是被防火墙拦了。</li>
 </ul>
 <p>折腾下来其实没用什么花哨的组件，基本都是单点很稳的小工具拼在一起。搭好一次之后，平时几乎感受不到它们的存在——对我来说，好用的配置大概就是这样。</p>
-            <div class="article-footer-actions">
-              <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-              <div class="hero-btn-row">
-                <button class="btn-tonal js-copy-link" type="button"><span data-zh>复制文章链接</span><span data-en>Copy link</span></button>
-                <a class="btn-primary" href="blog-luks-btrfs.html"><span data-zh>上一篇：缩小 LUKS + btrfs 分区 →</span><span data-en>Previous: shrinking LUKS + btrfs →</span></a>
-              </div>
-            </div>
+            <nav class="article-pager" aria-label="文章导航 / Article navigation">
+              <a class="article-pager-link is-prev" href="blog-luks-btrfs.html">
+                <span class="article-pager-label"><span aria-hidden="true">←</span><span data-zh>上一篇</span><span data-en>Previous</span></span>
+                <span class="article-pager-title"><span data-zh>缩小 LUKS + btrfs 分区</span><span data-en>Shrinking a LUKS + btrfs partition</span></span>
+              </a>
+            </nav>
           </article>
 
           <aside class="article-toc" aria-label="文章目录">

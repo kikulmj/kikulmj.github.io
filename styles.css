@@ -1929,16 +1929,6 @@ html[data-theme="dark"] .btn-primary {
   font-weight: 600;
 }
 
-.article-footer-actions {
-  margin-top: 40px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 
 /* Footer */
 .site-footer {
@@ -3018,8 +3008,6 @@ html[data-theme="dark"] .work-detail-card {
   .tab-bar { border-top: none; }
 }
 .article-toc { top: 132px; right: 10px; width: min(184px, 56vw); }
-.article-footer-actions { border-top: none; padding-top: 6px; }
-.article-footer-actions a { text-decoration: none; }
 
 /* Cards a bit shorter, tighter gaps, closer to screen edges */
 @media (max-width: 860px) {
@@ -3044,11 +3032,6 @@ body.toc-open .article-toc {
   transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
 }
 
-/* Footer buttons: no underline at all; TOC handle: thin glass strip */
-.article-footer-actions a, .article-footer-actions a:hover {
-  text-decoration: none !important; border-bottom: none !important;
-  box-shadow: none !important; background-image: none !important;
-}
 .toc-handle {
   width: 14px; height: 64px; padding: 0; font-size: 0; color: transparent;
   background: rgba(255,255,255,0.38);
@@ -3093,22 +3076,83 @@ body.toc-open .article-toc { transform: translate(0, -50%); }
   max-width: 740px;
 }
 
-/* Article footer actions: clean spacing, zero divider/underline */
-.article-footer-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+
+/* Article prev / next navigation */
+.article-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 40px;
-  padding-top: 8px;
-  border-top: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
 }
-.article-footer-actions .hero-btn-row {
+.article-pager a.article-pager-link {
+  color: inherit;
+  text-decoration: none;
+}
+.article-pager-link {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+html[data-theme="dark"] .article-pager-link {
+  background: #242220;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.article-pager-link.is-next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+.article-pager-link:hover {
+  border-color: var(--accent);
+}
+.article-pager-link.is-prev:hover {
+  transform: translateX(-2px);
+}
+.article-pager-link.is-next:hover {
+  transform: translateX(2px);
+}
+.article-pager-label {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.article-pager-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  transition: color 0.18s var(--ease);
+}
+.article-pager-link:hover .article-pager-title {
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .article-pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 18px;
+  }
+  .article-pager-link.is-next {
+    grid-column: 1;
+  }
+  .article-pager-link.is-prev:hover,
+  .article-pager-link.is-next:hover {
+    transform: none;
+  }
 }
 
 /* Align TOC edge handle vertically with centered TOC drawer + subtle grip mark */

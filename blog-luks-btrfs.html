@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kikulmj.github.io/blog-luks-btrfs.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261225v">
+  <link rel="stylesheet" href="styles.css?v=20261225pager">
   <script>
     try {
       const theme = localStorage.getItem("kiku-theme");
@@ -227,13 +227,16 @@ cryptsetup close root</code></pre>
 <li>分区 UUID 没有变化，<code>/etc/crypttab</code> 和 <code>/etc/fstab</code> 都不用动。</li>
 </ul>
 <p>腾出来的空间拿去装第二个系统或者新建数据分区。</p>
-            <div class="article-footer-actions">
-              <a class="btn-tonal" href="blog.html">← <span data-zh>返回博客列表</span><span data-en>Back to blog</span></a>
-              <div class="hero-btn-row">
-                <button class="btn-tonal js-copy-link" type="button"><span data-zh>复制文章链接</span><span data-en>Copy link</span></button>
-                <a class="btn-primary" href="blog-vibecoding.html"><span data-zh>上一篇：vibecoding 经历 →</span><span data-en>Previous: vibecoding notes →</span></a>
-              </div>
-            </div>
+            <nav class="article-pager" aria-label="文章导航 / Article navigation">
+              <a class="article-pager-link is-prev" href="blog-vibecoding.html">
+                <span class="article-pager-label"><span aria-hidden="true">←</span><span data-zh>上一篇</span><span data-en>Previous</span></span>
+                <span class="article-pager-title"><span data-zh>关于 vibecoding 的一些经历和看法</span><span data-en>Experiences and thoughts on vibecoding</span></span>
+              </a>
+              <a class="article-pager-link is-next" href="blog-omarchy.html">
+                <span class="article-pager-label"><span data-zh>下一篇</span><span data-en>Next</span><span aria-hidden="true">→</span></span>
+                <span class="article-pager-title"><span data-zh>我的 Omarchy 多设备配置</span><span data-en>Omarchy multi-device setup</span></span>
+              </a>
+            </nav>
           </article>
 
           <aside class="article-toc" aria-label="文章目录">
