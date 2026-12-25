@@ -3032,3 +3032,14 @@ html[data-theme="dark"] .work-detail-card {
 .featured-post-card h3, .work-detail-card h3 { margin: 3px 0 1px; }
 .featured-post-card .post-excerpt, .work-detail-card .post-excerpt { margin: 1px 0 4px; }
 .post-meta-row { margin-bottom: 1px; }
+
+/* TOC: narrower, centered */
+.article-toc {
+  left: 50%; right: auto; width: min(168px, 52vw);
+  transform: translate(-50%, -10px);
+  opacity: 0; pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+body.toc-open .article-toc {
+  transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
+}
