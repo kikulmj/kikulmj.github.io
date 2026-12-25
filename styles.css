@@ -2999,3 +2999,12 @@ html[data-theme="dark"] .featured-post-card,
 html[data-theme="dark"] .work-detail-card {
   background: #242220; border-color: rgba(255,255,255,0.10);
 }
+
+/* About: no big icon, no eyebrow, tighter */
+.about-mark, .about-eyebrow { display: none; }
+.about-headline { font-size: 1.45rem; margin-bottom: 6px; }
+.about-intro { font-size: 0.95rem; line-height: 1.65; margin-bottom: 14px; }
+.about-stats { padding: 10px 0; gap: 28px; }
+.about-stats strong { font-size: 1.15rem; }
+.about-block { margin-top: 18px; }
+.about-rows li { padding: 9px 0; }
