@@ -3068,3 +3068,17 @@ html[data-theme="dark"] .toc-handle {
   transform: translate(calc(100% + 16px), -50%);
 }
 body.toc-open .article-toc { transform: translate(0, -50%); }
+
+/* About: one focal point, quiet sections */
+.about-headline { font-size: 1.6rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+.about-intro { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.7; }
+.about-stats strong { font-size: 1.05rem; font-weight: 650; }
+.about-stats span { font-size: 0.74rem; }
+.about-block h2 {
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--text-secondary); margin-bottom: 2px;
+}
+.about-name { font-weight: 500; font-size: 0.94rem; }
+.about-rank { font-weight: 500; font-size: 0.88rem; }
+.about-rows li { padding: 8px 0; font-size: 0.94rem; }
+.about-block .stack-pills li { font-size: 0.8rem; padding: 4px 12px; }
