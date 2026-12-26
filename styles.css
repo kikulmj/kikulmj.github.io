@@ -4570,3 +4570,23 @@ body.page-about .about-page {
   .about-agent { width: 100%; }
   .about-agent-email { white-space: nowrap; }
 }
+
+/* 2026-12-26 about mobile v2: blog-like left layout, side margins only */
+@media (max-width: 720px) {
+  .about-page { padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  .about-kv li { display: flex; justify-content: flex-start; gap: 14px; width: auto; }
+  .about-kv .about-v { text-align: left; margin-left: 0; }
+  .about-contact-row { display: flex; justify-content: flex-start; gap: 14px; width: auto; }
+  .about-tags { display: block; }
+  .about-tags li { border: none; border-radius: 0; padding: 2px 0; font-size: inherit; }
+}
+
+/* 2026-12-26 about mobile v3: value column aligned at 170px, tool chips horizontal */
+@media (max-width: 720px) {
+  .about-page { padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  .about-kv li { display: grid; grid-template-columns: 170px 1fr; column-gap: 0; row-gap: 4px; width: auto; }
+  .about-kv .about-v { text-align: left; margin-left: 0; }
+  .about-contact-row { display: grid; grid-template-columns: 170px 1fr; width: auto; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .about-tags li { border: 1px solid var(--border, #e5e0d5); border-radius: 8px; padding: 3px 10px; font-size: .88em; }
+}
