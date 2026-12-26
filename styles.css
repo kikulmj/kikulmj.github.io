@@ -4559,3 +4559,14 @@ body.page-about .about-page {
     border-left: 1px solid var(--border-subtle);
   }
 }
+
+/* 2026-12-26 about mobile: fill right side (kv right-aligned, tool chips) */
+@media (max-width: 720px) {
+  .about-kv li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; }
+  .about-kv .about-v { text-align: right; margin-left: auto; }
+  .about-contact-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .about-tags li { border: 1px solid var(--border, #e5e0d5); border-radius: 8px; padding: 3px 10px; font-size: .88em; }
+  .about-agent { width: 100%; }
+  .about-agent-email { white-space: nowrap; }
+}
