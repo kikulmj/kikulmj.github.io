@@ -4590,3 +4590,23 @@ body.page-about .about-page {
   .about-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
   .about-tags li { border: 1px solid var(--border, #e5e0d5); border-radius: 8px; padding: 3px 10px; font-size: .88em; }
 }
+
+/* 2026-12-28 about mobile v4: no section boxes, label column 110px, values nowrap */
+@media (max-width: 720px) {
+  .about-page { padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+  .about-card.about-info-card { border: 0; box-shadow: none; background: transparent; }
+  .about-info-grid > section,
+  .about-info-grid > section:nth-child(odd),
+  .about-info-grid > section:nth-child(even),
+  .about-info-grid > section + section {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .about-kv li { display: grid; grid-template-columns: 110px 1fr; column-gap: 16px; row-gap: 4px; width: auto; }
+  .about-kv .about-v { text-align: left; margin-left: 0; white-space: nowrap; }
+  .about-contact-row { display: grid; grid-template-columns: 110px 1fr; column-gap: 16px; width: auto; }
+  .about-contact-row .about-v,
+  .about-contact-row span { white-space: nowrap; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+}
