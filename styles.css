@@ -4610,3 +4610,27 @@ body.page-about .about-page {
   .about-contact-row span { white-space: nowrap; }
   .about-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 }
+
+/* 2026-12-29 post #4: prose tables + inline SVG diagrams */
+.prose .table-wrap { overflow-x: auto; margin: 14px 0 20px; -webkit-overflow-scrolling: touch; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.55; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+.prose th { font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.prose td:first-child { font-weight: 500; white-space: nowrap; }
+.prose td:last-child { white-space: nowrap; padding-right: 0; }
+.article-diagram { margin: 16px 0 20px; }
+.article-diagram svg { display: block; width: 100%; height: auto; }
+.article-diagram.is-narrow svg { max-width: 430px; margin: 0 auto; }
+.dg-node rect { fill: var(--bg-card); stroke: var(--border); stroke-width: 1.2; }
+.dg-classic rect { stroke: var(--sage); }
+.dg-quantum rect { stroke: var(--plum); }
+.dg-theory rect, .dg-host rect { stroke: var(--terra); }
+.dg-t { fill: var(--text); font-size: 16px; font-weight: 600; text-anchor: middle; font-family: var(--font-sans); }
+.dg-s { fill: var(--text-muted); font-size: 13.5px; text-anchor: middle; font-family: var(--font-sans); }
+.dg-note { fill: var(--text-muted); font-size: 12.5px; text-anchor: middle; font-family: var(--font-sans); }
+.dg-line { stroke: var(--text-muted); stroke-width: 1.4; fill: none; }
+.dg-arrow { fill: var(--text-muted); }
+@media (max-width: 560px) {
+  .prose table { font-size: 0.85rem; }
+  .prose th, .prose td { padding: 7px 10px 7px 0; }
+}
