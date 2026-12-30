@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kiku 的博客</title>
+    <link>https://kikulmj.github.io/blog.html</link>
+    <description>AI Agent、vibecoding、Linux 避坑笔记。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://kikulmj.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>经典计算机与量子计算机</title>
+      <link>https://kikulmj.github.io/blog-classical-quantum.html</link>
+      <guid>https://kikulmj.github.io/blog-classical-quantum.html</guid>
+      <description>量子计算机不会取代经典计算机，而是作为协处理器</description>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>我的 Omarchy 多设备配置</title>
+      <link>https://kikulmj.github.io/blog-omarchy.html</link>
+      <guid>https://kikulmj.github.io/blog-omarchy.html</guid>
+      <description>一台 Linux 电脑做中心，串起手机和平板的日常需求。</description>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>缩小 LUKS + btrfs 分区</title>
+      <link>https://kikulmj.github.io/blog-luks-btrfs.html</link>
+      <guid>https://kikulmj.github.io/blog-luks-btrfs.html</guid>
+      <description>对于单磁盘为安装双系统分区需要注意的事项</description>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>关于 vibecoding 的一些经历和看法</title>
+      <link>https://kikulmj.github.io/blog-vibecoding.html</link>
+      <guid>https://kikulmj.github.io/blog-vibecoding.html</guid>
+      <description>从第一次 vibecoding 到看见模型的局限。</description>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>
